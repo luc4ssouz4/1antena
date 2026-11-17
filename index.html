@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#070B1E">
   <script>
     (function () {
-      try { if (localStorage.getItem('a1-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+      try { if (localStorage.getItem('a1-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) { }
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3613,11 +3613,11 @@
     }
 
     .cmp-old {
-      background: rgba(255, 255, 255, .02)
+      background: var(--bg-2);
     }
 
     .cmp-new {
-      background: linear-gradient(160deg, rgba(47, 111, 237, .22), rgba(47, 111, 237, .06) 60%);
+      background: var(--bg-2);
       border-color: rgba(74, 132, 255, .45);
       position: relative;
       overflow: hidden
@@ -4303,226 +4303,1296 @@
       letter-spacing: -.025em
     }
 
-    
-/* hero image */
-.hero-full .hero-img{display:block;overflow:hidden;background:#070B1E}
-.hero-full .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-full .hero-img::after{content:"";position:absolute;inset:0;z-index:1}
 
-/* pillars strip */
-.pillars{background:#070B1E;border-top:1px solid rgba(143,170,255,.12);color:#F3F6FF}
-.pillars-in{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;list-style:none;margin-top:0;margin-bottom:0;padding-top:28px;padding-bottom:28px}
-.pillars-in li{display:flex;align-items:center;gap:14px;position:relative}
-.pillars-in li+li::before{content:"";position:absolute;left:calc(-1 * clamp(16px,3vw,48px));top:50%;height:44px;transform:translateY(-50%);border-left:1px solid rgba(143,170,255,.3)}
-.pillars .pi{flex:none;width:34px;height:34px;border-radius:9px;background:var(--cyan);color:#070B1E;display:grid;place-items:center}
-.pillars .pi svg{width:20px;height:20px}
-.pillars b{display:block;font-size:17px;font-weight:700;line-height:1.2}
-.pillars-in li span:last-child{font-size:14px;color:#C5CEEB;line-height:1.3}
-@media (max-width:820px){.pillars-in{grid-template-columns:1fr 1fr;gap:22px 16px}.pillars-in li+li::before{display:none}}
-@media (max-width:420px){.pillars-in{grid-template-columns:1fr}}
+    /* hero image */
+    .hero-full .hero-img {
+      display: block;
+      overflow: hidden;
+      background: #070B1E
+    }
 
-/* solucoes 2x2 */
-.solucoes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px);margin-top:clamp(40px,5vw,72px)}
-.solucao{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:var(--card);aspect-ratio:16/9;isolation:isolate}
-.solucao img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.solucao::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,30,.1) 30%,rgba(7,11,30,.88) 100%)}
-.solucao-body{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,2.4vw,32px);color:#F3F6FF}
-.solucao-body .label{color:var(--cyan)}
-.solucao-body h3{margin-top:8px;font-family:var(--display);font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
-.solucao-body p{margin-top:8px;max-width:46ch;font-size:15px;line-height:1.45;color:#DCE3F7}
-@media (max-width:720px){.solucoes{grid-template-columns:1fr}.solucao{aspect-ratio:4/3}}
+    .hero-full .hero-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
 
-/* comparativo: título centralizado, "vs" em destaque */
-.sec-head.vs-head{grid-template-columns:1fr;justify-items:center;text-align:center;gap:0}
-.sec-head.vs-head .label{margin-bottom:22px}
-.sec-head.vs-head .h-sec{max-width:none}
-.big .w.vs{color:var(--cyan);font-size:.62em;line-height:1.25;letter-spacing:.02em;text-transform:uppercase}
+    .hero-full .hero-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1
+    }
 
-/* todas as seções: rótulo, título e texto centralizados */
-.sec-head,.sec-head.center{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px}
-.sec-head > div{display:flex;flex-direction:column;align-items:center}
-.sec-head .label,.sec-head.center .label{margin-bottom:20px}
-.sec-head .h-sec{max-width:none}
-.sec-head p{margin:0 auto;padding-bottom:0;max-width:60ch}
-.sec-head + .filters{justify-content:center}
-.faq-grid{grid-template-columns:1fr;gap:clamp(36px,4vw,56px)}
-.faq-grid > div:first-child{display:flex;flex-direction:column;align-items:center;text-align:center}
-.faq-grid .qa{width:100%;max-width:880px;margin:0 auto}
-@media (max-width: 820px){
-  .sec-head,.sec-head.center{text-align:center;justify-items:center}
-  .sec-head p,.sec-head.center p{margin:0 auto}
-}
+    /* pillars strip */
+    .pillars {
+      background: #070B1E;
+      border-top: 1px solid rgba(143, 170, 255, .12);
+      color: #F3F6FF
+    }
 
-/* diagnóstico: dica da pergunta de múltipla escolha */
-.dq-hint{margin-top:10px;color:var(--dim);font-size:15px}
+    .pillars-in {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+      margin-top: 0;
+      margin-bottom: 0;
+      padding-top: 28px;
+      padding-bottom: 28px
+    }
 
-/* plataforma: TV centralizada, recursos embaixo */
-.plat{grid-template-columns:1fr;justify-items:center;gap:clamp(40px,5vw,64px)}
-.plat .demo{position:static;width:100%;max-width:760px}
-.plat .feat{width:100%}
-.plat .feat li{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:24px 24px 26px;border:1px solid var(--line);border-top:3px solid var(--cyan);border-left:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .3s ease, transform .4s var(--ease)}
-.plat .feat li:last-child{border-bottom:1px solid var(--line)}
-.plat .feat li:hover{border-color:rgba(255,255,255,.22);border-top-color:var(--cyan);transform:translateY(-3px)}
-.plat .feat .v{order:0;margin-top:10px;text-align:left;align-self:flex-start}
-.plat .feat p{margin-top:10px}
+    .pillars-in li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative
+    }
 
-/* plataforma: 4 cards em uma linha */
-.plat .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media (max-width: 1080px){ .plat .feat{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width: 560px){ .plat .feat{grid-template-columns:1fr} }
+    .pillars-in li+li::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * clamp(16px, 3vw, 48px));
+      top: 50%;
+      height: 44px;
+      transform: translateY(-50%);
+      border-left: 1px solid rgba(143, 170, 255, .3)
+    }
 
-/* ================= destaque do diagnóstico ================= */
-.nav-diag{display:inline-flex;align-items:center;gap:7px}
-.nav-diag em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#061016;background:var(--cyan);padding:2px 6px;border-radius:5px;line-height:1.3}
+    .pillars .pi {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--cyan);
+      color: #070B1E;
+      display: grid;
+      place-items: center
+    }
 
-.diag-teaser-wrap{position:relative;z-index:1;margin-top:clamp(-40px,-3vw,-20px);margin-bottom:clamp(8px,2vw,24px)}
-.diag-teaser{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,2.4vw,32px);padding:clamp(20px,2.4vw,30px) clamp(20px,3vw,36px);border-radius:20px;
-  background:linear-gradient(110deg, rgba(47,111,237,.32), rgba(63,212,232,.14) 70%, rgba(63,212,232,.06));border:1px solid rgba(63,212,232,.45);
-  box-shadow:0 20px 60px rgba(47,111,237,.18);transition:transform .4s var(--ease), border-color .3s ease, box-shadow .3s ease}
-.diag-teaser:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 26px 70px rgba(63,212,232,.22)}
-.dt-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:rgba(7,11,30,.55);color:var(--cyan)}
-.dt-icon svg{width:44px;height:44px}
-.dt-copy{display:flex;flex-direction:column;gap:4px}
-.dt-copy b{font-family:var(--display);font-size:clamp(19px,1.8vw,24px);font-weight:700;letter-spacing:-.02em}
-.dt-copy span{color:var(--soft);font-size:16px}
-.diag-teaser .dt-btn{pointer-events:none}
-.diag-teaser:hover .dt-btn{background:var(--cyan-2)}
-.diag-teaser:hover .dt-btn .arr{transform:translateX(4px)}
+    .pillars .pi svg {
+      width: 20px;
+      height: 20px
+    }
 
-.sec.diag-hl{background:
-  radial-gradient(900px 520px at 50% 0%, rgba(47,111,237,.28), transparent 70%),
-  radial-gradient(700px 500px at 85% 80%, rgba(63,212,232,.10), transparent 70%), var(--bg-2);
-  border-top:1px solid rgba(63,212,232,.25);border-bottom:1px solid rgba(63,212,232,.25)}
-.diag-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.diag-badges li{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;background:rgba(63,212,232,.1);border:1px solid rgba(63,212,232,.35);color:var(--text);font-size:14px;font-weight:600}
-.diag-badges svg{width:16px;height:16px;color:var(--cyan)}
-.diag-hl .dq{border:1px solid rgba(63,212,232,.5);box-shadow:0 0 0 6px rgba(63,212,232,.06), 0 30px 80px rgba(47,111,237,.25)}
-.dq-ribbon{position:absolute;top:18px;right:18px;z-index:2;height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;background:var(--cyan);color:#061016;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .pillars b {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2
+    }
 
-@media (max-width: 820px){
-  .diag-teaser{grid-template-columns:auto 1fr}
-  .diag-teaser .dt-btn{grid-column:1 / -1;justify-content:center}
-  .dt-icon{width:52px;height:52px}
-  .dt-icon svg{width:36px;height:36px}
-  .dq-ribbon{top:12px;right:12px}
-}
+    .pillars-in li span:last-child {
+      font-size: 14px;
+      color: #C5CEEB;
+      line-height: 1.3
+    }
 
-/* --blue agora é --cyan: texto escuro onde o fundo virou ciano */
-:root{--cyan-2:#6BE3F2;--on-cyan:#0B1440}
-.chip[aria-pressed="true"],.fab,.cmp-new .cmp-tag,.timeline .step:hover .node,.qa details[open] .pm{color:var(--on-cyan)}
-.fab:hover{background:var(--cyan-2)}
-.fab{box-shadow:0 14px 40px rgba(63,212,232,.35)}
-.final-card{color:var(--on-cyan)}
-.final-card .label,.final-card h2,.final-card .final-tel{color:var(--on-cyan)}
-.final-card p,.final-card .final-addr{color:rgba(6,16,22,.78)}
-.final-card .dot{background:var(--on-cyan)}
-.final-card::after{background:#fff;opacity:.25}
-.final-card{background:var(--cyan) radial-gradient(rgba(6,16,22,.12) 1px, transparent 1.3px) 0 0 / 22px 22px}
-.pill.light{background:var(--on-cyan);color:#fff;border-color:var(--on-cyan)}
-.pill.light:hover{background:#13253a;border-color:#13253a}
-.pill.ghost-l{color:var(--on-cyan);border-color:rgba(6,16,22,.55)}
-.pill.ghost-l:hover{background:rgba(6,16,22,.08);border-color:var(--on-cyan)}
+    @media (max-width:820px) {
+      .pillars-in {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 16px
+      }
 
-/* ================= modo claro ================= */
-:root{--accent-text:var(--cyan)}
-html[data-theme="light"]{
-  --bg:#F5F7FB;--bg-2:#EAF0FA;--card:#FFFFFF;--card-2:#F3F6FD;
-  --line:rgba(16,28,72,.10);--line-2:rgba(16,28,72,.18);
-  --text:#0B1430;--soft:#34405F;--dim:#5D6886;--grey:#0B1430;--blue-l:#2F5BD8;
-  --accent-text:#0A8FA3;
-  color-scheme:light;
-}
-/* dark islands: header, video hero and footer keep the dark palette */
-html[data-theme="light"] :is(.head, .hero-full, .foot, .model-vis){--bg:#070B1E;--bg-2:#0A1029;--card:#0E1534;--card-2:#131C42;--line:rgba(143,170,255,.12);--line-2:rgba(143,170,255,.24);--text:#F3F6FF;--soft:#C5CEEB;--dim:#8A95BA;--grey:#F3F6FF;--blue-l:#9DB8FF;--accent-text:var(--cyan);color:var(--text)}
-html[data-theme="light"] .foot{background:#070B1E}
+      .pillars-in li+li::before {
+        display: none
+      }
+    }
 
-html[data-theme="light"] body{background:var(--bg);color:var(--text)}
-html[data-theme="light"] body::before{
-  background:
-    radial-gradient(900px 600px at 0% 0%, rgba(47,111,237,.10), transparent 70%),
-    radial-gradient(700px 500px at 100% 30%, rgba(63,212,232,.10), transparent 70%),
-    radial-gradient(rgba(16,28,72,.09) 1px, transparent 1.2px) 0 0 / 26px 26px}
+    @media (max-width:420px) {
+      .pillars-in {
+        grid-template-columns: 1fr
+      }
+    }
 
-/* accent text needs a deeper teal on white */
-html[data-theme="light"] :is(.feat .v, .dq-cat, .diag-badges svg, .dt-icon, .cmp-new .ic){color:var(--accent-text)}
-html[data-theme="light"] .dr-actions li::before{color:var(--accent-text)}
-html[data-theme="light"] .big .w.vs{color:var(--accent-text)}
-html[data-theme="light"] .nav a.on{color:var(--cyan)}
+    /* solucoes 2x2 */
+    .solucoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(16px, 2vw, 28px);
+      margin-top: clamp(40px, 5vw, 72px)
+    }
 
-/* surfaces that were hard-coded dark */
-html[data-theme="light"] .model{background:var(--card);border-color:var(--line)}
-html[data-theme="light"] .model-body > p,html[data-theme="light"] .model-info dd{color:var(--soft)}
-html[data-theme="light"] .cmp-old{background:#fff}
-html[data-theme="light"] .cmp-new{background:linear-gradient(160deg, rgba(63,212,232,.22), rgba(47,111,237,.06) 60%), #fff;border-color:rgba(10,143,163,.45)}
-html[data-theme="light"] .cmp-new p{color:var(--soft)}
-html[data-theme="light"] .timeline .node{color:var(--text);background:var(--card)}
-html[data-theme="light"] .opt{background:#fff}
-html[data-theme="light"] .opt:hover{background:var(--card-2)}
-html[data-theme="light"] .dq,html[data-theme="light"] .demo{background:var(--card)}
-html[data-theme="light"] .sec.diag-hl{background:
-  radial-gradient(900px 520px at 50% 0%, rgba(63,212,232,.22), transparent 70%),
-  radial-gradient(700px 500px at 85% 80%, rgba(47,111,237,.08), transparent 70%), var(--bg-2)}
-html[data-theme="light"] .diag-hl .dq{box-shadow:0 0 0 6px rgba(63,212,232,.10), 0 30px 80px rgba(47,111,237,.12)}
-html[data-theme="light"] .diag-teaser{background:linear-gradient(110deg, rgba(63,212,232,.28), rgba(47,111,237,.10) 70%), #fff;box-shadow:0 20px 60px rgba(47,111,237,.10)}
-html[data-theme="light"] .dt-icon{background:#0E1534}
-html[data-theme="light"] .diag-badges li{background:rgba(63,212,232,.14);border-color:rgba(10,143,163,.35)}
-html[data-theme="light"] .qa .pm{border-color:var(--line-2)}
-html[data-theme="light"] .step{background:var(--card)}
-html[data-theme="light"] .facts div{border-top-color:var(--line-2)}
+    .solucao {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      aspect-ratio: 16/9;
+      isolation: isolate
+    }
 
-/* white logos (channels, partners) stay on dark tiles */
-html[data-theme="light"] :is(.ch, .partner){background:#0E1534;border-color:rgba(143,170,255,.14)}
-html[data-theme="light"] .ch:hover{background:#131C42}
-html[data-theme="light"] .ch span{color:#8A95BA}
+    .solucao img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2
+    }
 
-/* the toggle */
-.theme-toggle{position:fixed;left:20px;bottom:20px;z-index:45;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;border:1px solid var(--line-2);background:var(--card);color:var(--text);cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.28);transition:background-color .3s ease, border-color .3s ease, transform .2s var(--ease)}
-.theme-toggle:hover{border-color:var(--cyan)}
-.theme-toggle:active{transform:scale(.94)}
-.theme-toggle svg{width:22px;height:22px;grid-area:1 / 1;transition:opacity .3s ease, transform .45s var(--ease)}
-.theme-toggle .ic-moon{opacity:0;transform:rotate(-60deg) scale(.6)}
-html[data-theme="light"] .theme-toggle{box-shadow:0 12px 32px rgba(16,28,72,.14)}
-html[data-theme="light"] .theme-toggle .ic-sun{opacity:0;transform:rotate(60deg) scale(.6)}
-html[data-theme="light"] .theme-toggle .ic-moon{opacity:1;transform:none}
-.theme-anim, .theme-anim *{transition:background-color .4s ease, color .4s ease, border-color .4s ease !important}
-@media (max-width: 820px){
-  .theme-toggle{left:12px;bottom:78px;width:46px;height:46px;border-radius:12px}
-}
-.theme-toggle.in-head{position:static;flex:none;width:40px;height:40px;border-radius:10px;box-shadow:none;margin-left:auto}
-.theme-toggle.in-head svg{width:20px;height:20px}
-.theme-toggle.in-head + .pill{margin-left:0}
-@media (prefers-reduced-motion: reduce){ .theme-toggle svg{transition:none} }
+    .solucao::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(7, 11, 30, .1) 30%, rgba(7, 11, 30, .88) 100%)
+    }
 
-html[data-theme="light"] .head.scrolled .head-in{background:rgba(7,11,30,.96)}
+    .solucao-body {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: clamp(18px, 2.4vw, 32px);
+      color: #F3F6FF
+    }
 
-/* diagnóstico: sem botão "Próxima", voltar centralizado */
-.dq-nav{justify-content:center;gap:12px}
-.dq-nav .pill[hidden]{display:none}
-.dq-nav .pill{flex:0 0 auto}
-@media (max-width: 820px){ .dq-nav .pill{flex:0 0 auto;justify-content:center} }
+    .solucao-body .label {
+      color: var(--cyan)
+    }
 
-/* faixa do diagnóstico: mesmo espaço em cima e embaixo */
-.diag-teaser-wrap{margin-bottom:calc(clamp(80px,9vw,128px) + clamp(-40px,-3vw,-20px))}
+    .solucao-body h3 {
+      margin-top: 8px;
+      font-family: var(--display);
+      font-size: clamp(20px, 2vw, 28px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.15
+    }
 
-/* plataforma: cards com ícone + tag no topo, título e texto alinhados */
-.plat .feat-cards li{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start;gap:0;padding:26px 24px 28px}
-.plat .feat-cards .fc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.plat .feat-cards .fc-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:rgba(63,212,232,.12);border:1px solid rgba(63,212,232,.35);color:var(--cyan);transition:background-color .3s ease, color .3s ease, transform .4s var(--ease)}
-.plat .feat-cards .fc-ic svg{width:22px;height:22px}
-.plat .feat-cards li:hover .fc-ic{background:var(--cyan);color:#061016;transform:rotate(-6deg) scale(1.04)}
-.plat .feat-cards .v{margin:0;align-self:center;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:7px;background:rgba(63,212,232,.10);font-size:10.5px;letter-spacing:.14em;white-space:nowrap}
-.plat .feat-cards h3{font-size:20px;line-height:1.25;min-height:2.5em}
-.plat .feat-cards p{margin-top:10px;font-size:15.5px;line-height:1.6}
-html[data-theme="light"] .plat .feat-cards .fc-ic{color:var(--accent-text);background:rgba(63,212,232,.14);border-color:rgba(10,143,163,.35)}
-html[data-theme="light"] .plat .feat-cards li:hover .fc-ic{color:#061016;background:var(--cyan)}
-html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
-@media (max-width: 560px){ .plat .feat-cards h3{min-height:0} }
+    .solucao-body p {
+      margin-top: 8px;
+      max-width: 46ch;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #DCE3F7
+    }
 
-/* plataforma: TV e 3 cards com a mesma largura, centralizados */
-.plat{--plat-w:960px}
-.plat .demo{max-width:var(--plat-w)}
-.plat .feat.feat-cards{width:100%;max-width:var(--plat-w);margin:0 auto;grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width: 900px){ .plat .feat.feat-cards{grid-template-columns:1fr} }
+    @media (max-width:720px) {
+      .solucoes {
+        grid-template-columns: 1fr
+      }
+
+      .solucao {
+        aspect-ratio: 4/3
+      }
+    }
+
+    /* dock: animação chamativa (pulso, brilho e sino do ícone) */
+    .dock .fab {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      animation: fabpulse 2.4s ease-out infinite
+    }
+
+    .dock .fab::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -60%;
+      width: 40%;
+      z-index: -1;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+      transform: skewX(-20deg);
+      animation: fabshine 3.6s ease-in-out infinite
+    }
+
+    .dock .fab svg {
+      animation: fabring 3.6s ease-in-out infinite;
+      transform-origin: 50% 60%
+    }
+
+    .dock.show .fab {
+      animation: fabpop .7s var(--ease) both, fabpulse 2.4s ease-out .7s infinite
+    }
+
+    @keyframes fabpulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(63, 212, 232, .65)
+      }
+
+      70%,
+      100% {
+        box-shadow: 0 0 0 18px rgba(63, 212, 232, 0)
+      }
+    }
+
+    @keyframes fabshine {
+
+      0%,
+      55% {
+        left: -60%
+      }
+
+      85%,
+      100% {
+        left: 130%
+      }
+    }
+
+    @keyframes fabring {
+
+      0%,
+      60%,
+      100% {
+        transform: rotate(0)
+      }
+
+      64% {
+        transform: rotate(-16deg) scale(1.12)
+      }
+
+      68% {
+        transform: rotate(14deg) scale(1.12)
+      }
+
+      72% {
+        transform: rotate(-10deg)
+      }
+
+      76% {
+        transform: rotate(8deg)
+      }
+
+      80% {
+        transform: rotate(0)
+      }
+    }
+
+    @keyframes fabpop {
+      0% {
+        transform: scale(.6)
+      }
+
+      60% {
+        transform: scale(1.1)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .dock .fab,
+      .dock .fab::after,
+      .dock .fab svg,
+      .dock.show .fab {
+        animation: none
+      }
+    }
+
+    /* comparativo: título centralizado, "vs" em destaque */
+    .sec-head.vs-head {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      gap: 0
+    }
+
+    .sec-head.vs-head .label {
+      margin-bottom: 22px
+    }
+
+    .sec-head.vs-head .h-sec {
+      max-width: none
+    }
+
+    .big .w.vs {
+      color: var(--cyan);
+      font-size: .62em;
+      line-height: 1.25;
+      letter-spacing: .02em;
+      text-transform: uppercase
+    }
+
+    /* todas as seções: rótulo, título e texto centralizados */
+    .sec-head,
+    .sec-head.center {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      gap: 20px
+    }
+
+    .sec-head>div {
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .sec-head .label,
+    .sec-head.center .label {
+      margin-bottom: 20px
+    }
+
+    .sec-head .h-sec {
+      max-width: none
+    }
+
+    .sec-head p {
+      margin: 0 auto;
+      padding-bottom: 0;
+      max-width: 60ch
+    }
+
+    .sec-head+.filters {
+      justify-content: center
+    }
+
+    .faq-grid {
+      grid-template-columns: 1fr;
+      gap: clamp(36px, 4vw, 56px)
+    }
+
+    .faq-grid>div:first-child {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center
+    }
+
+    .faq-grid .qa {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto
+    }
+
+    @media (max-width: 820px) {
+
+      .sec-head,
+      .sec-head.center {
+        text-align: center;
+        justify-items: center
+      }
+
+      .sec-head p,
+      .sec-head.center p {
+        margin: 0 auto
+      }
+    }
+
+    /* diagnóstico: dica da pergunta de múltipla escolha */
+    .dq-hint {
+      margin-top: 10px;
+      color: var(--dim);
+      font-size: 15px
+    }
+
+    /* plataforma: TV centralizada, recursos embaixo */
+    .plat {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: clamp(40px, 5vw, 64px)
+    }
+
+    .plat .demo {
+      position: static;
+      width: 100%;
+      max-width: 760px
+    }
+
+    .plat .feat {
+      width: 100%
+    }
+
+    .plat .feat li {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: 24px 24px 26px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--cyan);
+      border-left: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      transition: border-color .3s ease, transform .4s var(--ease)
+    }
+
+    .plat .feat li:last-child {
+      border-bottom: 1px solid var(--line)
+    }
+
+    .plat .feat li:hover {
+      border-color: rgba(255, 255, 255, .22);
+      border-top-color: var(--cyan);
+      transform: translateY(-3px)
+    }
+
+    .plat .feat .v {
+      order: 0;
+      margin-top: 10px;
+      text-align: left;
+      align-self: flex-start
+    }
+
+    .plat .feat p {
+      margin-top: 10px
+    }
+
+    /* plataforma: 4 cards em uma linha */
+    .plat .feat {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    @media (max-width: 1080px) {
+      .plat .feat {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media (max-width: 560px) {
+      .plat .feat {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* ================= destaque do diagnóstico ================= */
+    .nav-diag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .nav-diag em {
+      font-style: normal;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #061016;
+      background: var(--cyan);
+      padding: 2px 6px;
+      border-radius: 5px;
+      line-height: 1.3
+    }
+
+    .diag-teaser-wrap {
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+      /* margin-bottom: clamp(8px, 2vw, 24px) */
+    }
+
+    .diag-teaser {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: clamp(16px, 2.4vw, 32px);
+      padding: clamp(20px, 2.4vw, 30px) clamp(20px, 3vw, 36px);
+      border-radius: 20px;
+      background: linear-gradient(110deg, rgba(47, 111, 237, .32), rgba(63, 212, 232, .14) 70%, rgba(63, 212, 232, .06));
+      border: 1px solid rgba(63, 212, 232, .45);
+      box-shadow: 0 20px 60px rgba(47, 111, 237, .18);
+      transition: transform .4s var(--ease), border-color .3s ease, box-shadow .3s ease
+    }
+
+    .diag-teaser:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+      box-shadow: 0 26px 70px rgba(63, 212, 232, .22)
+    }
+
+    .dt-icon {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(7, 11, 30, .55);
+      color: var(--cyan)
+    }
+
+    .dt-icon svg {
+      width: 44px;
+      height: 44px
+    }
+
+    .dt-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .dt-copy b {
+      font-family: var(--display);
+      font-size: clamp(19px, 1.8vw, 24px);
+      font-weight: 700;
+      letter-spacing: -.02em
+    }
+
+    .dt-copy span {
+      color: var(--soft);
+      font-size: 16px
+    }
+
+    .diag-teaser .dt-btn {
+      pointer-events: none
+    }
+
+    .diag-teaser:hover .dt-btn {
+      background: var(--cyan-2)
+    }
+
+    .diag-teaser:hover .dt-btn .arr {
+      transform: translateX(4px)
+    }
+
+    .sec.diag-hl {
+      background:
+        radial-gradient(900px 520px at 50% 0%, rgba(47, 111, 237, .28), transparent 70%),
+        radial-gradient(700px 500px at 85% 80%, rgba(63, 212, 232, .10), transparent 70%), var(--bg-2);
+      border-top: 1px solid rgba(63, 212, 232, .25);
+      border-bottom: 1px solid rgba(63, 212, 232, .25)
+    }
+
+    .diag-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px
+    }
+
+    .diag-badges li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(63, 212, 232, .1);
+      border: 1px solid rgba(63, 212, 232, .35);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .diag-badges svg {
+      width: 16px;
+      height: 16px;
+      color: var(--cyan)
+    }
+
+    .diag-hl .dq {
+      border: 1px solid rgba(63, 212, 232, .5);
+      box-shadow: 0 0 0 6px rgba(63, 212, 232, .06), 0 30px 80px rgba(47, 111, 237, .25)
+    }
+
+    .dq-ribbon {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--cyan);
+      color: #061016;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    @media (max-width: 820px) {
+      .diag-teaser {
+        grid-template-columns: auto 1fr
+      }
+
+      .diag-teaser .dt-btn {
+        grid-column: 1 / -1;
+        justify-content: center
+      }
+
+      .dt-icon {
+        width: 52px;
+        height: 52px
+      }
+
+      .dt-icon svg {
+        width: 36px;
+        height: 36px
+      }
+
+      .dq-ribbon {
+        top: 12px;
+        right: 12px
+      }
+    }
+
+    /* --blue agora é --cyan: texto escuro onde o fundo virou ciano */
+    :root {
+      --cyan-2: #6BE3F2;
+      --on-cyan: #0B1440
+    }
+
+    .chip[aria-pressed="true"],
+    .fab,
+    .cmp-new .cmp-tag,
+    .timeline .step:hover .node,
+    .qa details[open] .pm {
+      color: var(--on-cyan)
+    }
+
+    .fab:hover {
+      background: var(--cyan-2)
+    }
+
+    .fab {
+      box-shadow: 0 14px 40px rgba(63, 212, 232, .35)
+    }
+
+    .final-card {
+      color: var(--on-cyan)
+    }
+
+    .final-card .label,
+    .final-card h2,
+    .final-card .final-tel {
+      color: var(--on-cyan)
+    }
+
+    .final-card p,
+    .final-card .final-addr {
+      color: rgba(6, 16, 22, .78)
+    }
+
+    .final-card .dot {
+      background: var(--on-cyan)
+    }
+
+    .final-card::after {
+      background: #fff;
+      opacity: .25
+    }
+
+    .final-card {
+      background: var(--cyan) radial-gradient(rgba(6, 16, 22, .12) 1px, transparent 1.3px) 0 0 / 22px 22px
+    }
+
+    .pill.light {
+      background: var(--on-cyan);
+      color: #fff;
+      border-color: var(--on-cyan)
+    }
+
+    .pill.light:hover {
+      background: #13253a;
+      border-color: #13253a
+    }
+
+    .pill.ghost-l {
+      color: var(--on-cyan);
+      border-color: rgba(6, 16, 22, .55)
+    }
+
+    .pill.ghost-l:hover {
+      background: rgba(6, 16, 22, .08);
+      border-color: var(--on-cyan)
+    }
+
+    /* ================= modo claro ================= */
+    :root {
+      --accent-text: var(--cyan)
+    }
+
+    html[data-theme="light"] {
+      --bg: #F5F7FB;
+      --bg-2: #EAF0FA;
+      --card: #FFFFFF;
+      --card-2: #F3F6FD;
+      --line: rgba(16, 28, 72, .10);
+      --line-2: rgba(16, 28, 72, .18);
+      --text: #0B1430;
+      --soft: #34405F;
+      --dim: #5D6886;
+      --grey: #0B1430;
+      --blue-l: #2F5BD8;
+      --accent-text: #0A8FA3;
+      color-scheme: light;
+    }
+
+    /* dark islands: header, video hero and footer keep the dark palette */
+    html[data-theme="light"] :is(.head, .hero-full, .foot, .model-vis) {
+      --bg: #070B1E;
+      --bg-2: #0A1029;
+      --card: #0E1534;
+      --card-2: #131C42;
+      --line: rgba(143, 170, 255, .12);
+      --line-2: rgba(143, 170, 255, .24);
+      --text: #F3F6FF;
+      --soft: #C5CEEB;
+      --dim: #8A95BA;
+      --grey: #F3F6FF;
+      --blue-l: #9DB8FF;
+      --accent-text: var(--cyan);
+      color: var(--text)
+    }
+
+    html[data-theme="light"] .foot {
+      background: #070B1E
+    }
+
+    html[data-theme="light"] body {
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    html[data-theme="light"] body::before {
+      background:
+        radial-gradient(900px 600px at 0% 0%, rgba(47, 111, 237, .10), transparent 70%),
+        radial-gradient(700px 500px at 100% 30%, rgba(63, 212, 232, .10), transparent 70%),
+        radial-gradient(rgba(16, 28, 72, .09) 1px, transparent 1.2px) 0 0 / 26px 26px
+    }
+
+    /* accent text needs a deeper teal on white */
+    html[data-theme="light"] :is(.feat .v, .dq-cat, .diag-badges svg, .dt-icon, .cmp-new .ic) {
+      color: var(--accent-text)
+    }
+
+    html[data-theme="light"] .dr-actions li::before {
+      color: var(--accent-text)
+    }
+
+    html[data-theme="light"] .big .w.vs {
+      color: var(--accent-text)
+    }
+
+    html[data-theme="light"] .nav a.on {
+      color: var(--cyan)
+    }
+
+    /* surfaces that were hard-coded dark */
+    html[data-theme="light"] .model {
+      background: var(--card);
+      border-color: var(--line)
+    }
+
+    html[data-theme="light"] .model-body>p,
+    html[data-theme="light"] .model-info dd {
+      color: var(--soft)
+    }
+
+    html[data-theme="light"] .cmp-old {
+      background: #fff
+    }
+
+    html[data-theme="light"] .cmp-new {
+      background: linear-gradient(160deg, rgba(63, 212, 232, .22), rgba(47, 111, 237, .06) 60%), #fff;
+      border-color: rgba(10, 143, 163, .45)
+    }
+
+    html[data-theme="light"] .cmp-new p {
+      color: var(--soft)
+    }
+
+    html[data-theme="light"] .timeline .node {
+      color: var(--text);
+      background: var(--card)
+    }
+
+    html[data-theme="light"] .opt {
+      background: #fff
+    }
+
+    html[data-theme="light"] .opt:hover {
+      background: var(--card-2)
+    }
+
+    html[data-theme="light"] .dq,
+    html[data-theme="light"] .demo {
+      background: var(--card)
+    }
+
+    html[data-theme="light"] .sec.diag-hl {
+      background:
+        radial-gradient(900px 520px at 50% 0%, rgba(63, 212, 232, .22), transparent 70%),
+        radial-gradient(700px 500px at 85% 80%, rgba(47, 111, 237, .08), transparent 70%), var(--bg-2)
+    }
+
+    html[data-theme="light"] .diag-hl .dq {
+      box-shadow: 0 0 0 6px rgba(63, 212, 232, .10), 0 30px 80px rgba(47, 111, 237, .12)
+    }
+
+    html[data-theme="light"] .diag-teaser {
+      background: linear-gradient(110deg, rgba(63, 212, 232, .28), rgba(47, 111, 237, .10) 70%), #fff;
+      box-shadow: 0 20px 60px rgba(47, 111, 237, .10)
+    }
+
+    html[data-theme="light"] .dt-icon {
+      background: #0E1534
+    }
+
+    html[data-theme="light"] .diag-badges li {
+      background: rgba(63, 212, 232, .14);
+      border-color: rgba(10, 143, 163, .35)
+    }
+
+    html[data-theme="light"] .qa .pm {
+      border-color: var(--line-2)
+    }
+
+    html[data-theme="light"] .step {
+      background: var(--card)
+    }
+
+    html[data-theme="light"] .facts div {
+      border-top-color: var(--line-2)
+    }
+
+    /* white logos (channels, partners) stay on dark tiles */
+    html[data-theme="light"] :is(.ch, .partner) {
+      background: #0E1534;
+      border-color: rgba(143, 170, 255, .14)
+    }
+
+    html[data-theme="light"] .ch:hover {
+      background: #131C42
+    }
+
+    html[data-theme="light"] .ch span {
+      color: #8A95BA
+    }
+
+    /* the toggle */
+    .theme-toggle {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 45;
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--line-2);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
+      transition: background-color .3s ease, border-color .3s ease, transform .2s var(--ease)
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--cyan)
+    }
+
+    .theme-toggle:active {
+      transform: scale(.94)
+    }
+
+    .theme-toggle svg {
+      width: 22px;
+      height: 22px;
+      grid-area: 1 / 1;
+      transition: opacity .3s ease, transform .45s var(--ease)
+    }
+
+    .theme-toggle .ic-moon {
+      opacity: 0;
+      transform: rotate(-60deg) scale(.6)
+    }
+
+    html[data-theme="light"] .theme-toggle {
+      box-shadow: 0 12px 32px rgba(16, 28, 72, .14)
+    }
+
+    html[data-theme="light"] .theme-toggle .ic-sun {
+      opacity: 0;
+      transform: rotate(60deg) scale(.6)
+    }
+
+    html[data-theme="light"] .theme-toggle .ic-moon {
+      opacity: 1;
+      transform: none
+    }
+
+    .theme-anim,
+    .theme-anim * {
+      transition: background-color .4s ease, color .4s ease, border-color .4s ease !important
+    }
+
+    @media (max-width: 820px) {
+      .theme-toggle {
+        left: 12px;
+        bottom: 78px;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px
+      }
+    }
+
+    .theme-toggle.in-head {
+      position: static;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      box-shadow: none;
+      margin-left: auto
+    }
+
+    .theme-toggle.in-head svg {
+      width: 20px;
+      height: 20px
+    }
+
+    .theme-toggle.in-head+.pill {
+      margin-left: 0
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle svg {
+        transition: none
+      }
+    }
+
+    html[data-theme="light"] .head.scrolled .head-in {
+      background: rgba(7, 11, 30, .96)
+    }
+
+    /* diagnóstico: sem botão "Próxima", voltar centralizado */
+    .dq-nav {
+      justify-content: center;
+      gap: 12px
+    }
+
+    .dq-nav .pill[hidden] {
+      display: none
+    }
+
+    .dq-nav .pill {
+      flex: 0 0 auto
+    }
+
+    @media (max-width: 820px) {
+      .dq-nav .pill {
+        flex: 0 0 auto;
+        justify-content: center
+      }
+    }
+
+    /* faixa do diagnóstico: mesmo espaço em cima e embaixo */
+    .diag-teaser-wrap {
+      margin-bottom: calc(clamp(80px, 9vw, 128px) + clamp(-40px, -3vw, -20px))
+    }
+
+    /* plataforma: cards com ícone + tag no topo, título e texto alinhados */
+    .plat .feat-cards li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      align-content: start;
+      gap: 0;
+      padding: 26px 24px 28px
+    }
+
+    .plat .feat-cards .fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px
+    }
+
+    .plat .feat-cards .fc-ic {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(63, 212, 232, .12);
+      border: 1px solid rgba(63, 212, 232, .35);
+      color: var(--cyan);
+      transition: background-color .3s ease, color .3s ease, transform .4s var(--ease)
+    }
+
+    .plat .feat-cards .fc-ic svg {
+      width: 22px;
+      height: 22px
+    }
+
+    .plat .feat-cards li:hover .fc-ic {
+      background: var(--cyan);
+      color: #061016;
+      transform: rotate(-6deg) scale(1.04)
+    }
+
+    .plat .feat-cards .v {
+      margin: 0;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 7px;
+      background: rgba(63, 212, 232, .10);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      white-space: nowrap
+    }
+
+    .plat .feat-cards h3 {
+      font-size: 20px;
+      line-height: 1.25;
+      min-height: 2.5em
+    }
+
+    .plat .feat-cards p {
+      margin-top: 10px;
+      font-size: 15.5px;
+      line-height: 1.6
+    }
+
+    html[data-theme="light"] .plat .feat-cards .fc-ic {
+      color: var(--accent-text);
+      background: rgba(63, 212, 232, .14);
+      border-color: rgba(10, 143, 163, .35)
+    }
+
+    html[data-theme="light"] .plat .feat-cards li:hover .fc-ic {
+      color: #061016;
+      background: var(--cyan)
+    }
+
+    html[data-theme="light"] .plat .feat-cards .v {
+      background: rgba(63, 212, 232, .16)
+    }
+
+    @media (max-width: 560px) {
+      .plat .feat-cards h3 {
+        min-height: 0
+      }
+    }
+
+    /* plataforma: TV e 3 cards com a mesma largura, centralizados */
+    .plat {
+      --plat-w: 960px
+    }
+
+    .plat .demo {
+      max-width: var(--plat-w)
+    }
+
+    .plat .feat.feat-cards {
+      width: 100%;
+      max-width: var(--plat-w);
+      margin: 0 auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+
+    @media (max-width: 900px) {
+      .plat .feat.feat-cards {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* questionário: mesma paleta do bloco final (fundo ciano, texto azul-escuro) */
+    .dq,
+    html[data-theme="light"] .dq {
+      --text: var(--on-cyan);
+      --soft: rgba(6, 16, 22, .78);
+      --dim: rgba(6, 16, 22, .62);
+      --line: rgba(6, 16, 22, .16);
+      --line-2: rgba(6, 16, 22, .32);
+      --card: rgba(255, 255, 255, .28);
+      --cyan: var(--on-cyan);
+      background: #3FD4E8 radial-gradient(rgba(6, 16, 22, .12) 1px, transparent 1.3px) 0 0 / 22px 22px;
+      color: var(--on-cyan);
+      border-color: transparent
+    }
+
+    .dq::before {
+      background: radial-gradient(closest-side, rgba(255, 255, 255, .35), transparent)
+    }
+
+    .diag-hl .dq {
+      border: 0;
+      box-shadow: 0 30px 80px rgba(63, 212, 232, .25)
+    }
+
+    .dq .dq-bar {
+      background: rgba(6, 16, 22, .16)
+    }
+
+    .dq .dq-bar span {
+      background: var(--on-cyan);
+      box-shadow: none
+    }
+
+    .dq .opt {
+      background: rgba(255, 255, 255, .35)
+    }
+
+    .dq .opt:hover {
+      border-color: var(--on-cyan);
+      background: rgba(255, 255, 255, .55)
+    }
+
+    .dq .opt[aria-checked="true"] {
+      border-color: var(--on-cyan);
+      background: rgba(255, 255, 255, .7)
+    }
+
+    .dq .opt[aria-checked="true"] .ck {
+      background: var(--on-cyan);
+      border-color: var(--on-cyan);
+      color: #fff
+    }
+
+    .dq .dq-fields input {
+      background: rgba(255, 255, 255, .45);
+      color: var(--on-cyan)
+    }
+
+    .dq .dq-fields input:hover {
+      border-color: var(--on-cyan)
+    }
+
+    .dq .dq-fields input:focus {
+      border-color: var(--on-cyan);
+      background: #fff
+    }
+
+    .dq .pill.solid {
+      background: var(--on-cyan);
+      border-color: var(--on-cyan);
+      color: #fff
+    }
+
+    .dq .pill.solid:hover {
+      background: #13253a;
+      border-color: #13253a
+    }
+
+    .dq .pill:not(.solid) {
+      color: var(--on-cyan);
+      border-color: rgba(6, 16, 22, .45)
+    }
+
+    .dq .pill:not(.solid):hover {
+      background: rgba(6, 16, 22, .08);
+      border-color: var(--on-cyan)
+    }
+
+    .dq .dq-ribbon {
+      background: var(--on-cyan);
+      color: #fff
+    }
+
+    /* diag-badges: pulso em destaque, escalonado */
+    .diag-badges li {
+      animation: badgepulse 2.2s ease-out infinite;
+      background: rgba(63, 212, 232, .18);
+      border-color: var(--cyan)
+    }
+
+    .diag-badges li:nth-child(2) {
+      animation-delay: .35s
+    }
+
+    .diag-badges li:nth-child(3) {
+      animation-delay: .7s
+    }
+
+    .diag-badges li:nth-child(4) {
+      animation-delay: 1.05s
+    }
+
+    .diag-badges svg {
+      animation: badgeicon 2.2s ease-in-out infinite
+    }
+
+    @keyframes badgepulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(63, 212, 232, .7);
+        transform: scale(1)
+      }
+
+      35% {
+        transform: scale(1.06)
+      }
+
+      70%,
+      100% {
+        box-shadow: 0 0 0 14px rgba(63, 212, 232, 0);
+        transform: scale(1)
+      }
+    }
+
+    @keyframes badgeicon {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      35% {
+        transform: scale(1.25)
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .diag-badges li,
+      .diag-badges svg {
+        animation: none
+      }
+    }
+
+    .dq .label,
+    .dq .dq-cat {
+      color: var(--on-cyan)
+    }
+
+    .dq .label::before {
+      background: var(--on-cyan)
+    }
+
+    .dq .t-crit {
+      color: #A3141E
+    }
+
+    .dq .t-warn {
+      color: #7A4700
+    }
+
+    .dq .t-ref {
+      color: #05683A
+    }
+
+    .dq .t-good {
+      color: var(--on-cyan)
+    }
+  
+/* seção Corporativo: imagem de fundo */
+.sec-bg{position:relative;isolation:isolate;overflow:hidden}
+.sec-bg::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/fundo1.webp) center / cover no-repeat;opacity:.05;pointer-events:none}
+
+/* seção Plataforma: imagem de fundo */
+.sec-bg2{position:relative;isolation:isolate;overflow:hidden}
+.sec-bg2::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/fundo2.webp) center / cover no-repeat;opacity:.05;pointer-events:none}
+
+/* comparativo: foto dentro do card "Com a Antena1" */
+.cmp{display:flex;flex-direction:column}
+.cmp .cmp-tag{align-self:flex-start}
+.cmp ul{margin-bottom:28px}
+.cmp-img{position:relative;z-index:1;margin:auto 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);aspect-ratio:16/10}
+.cmp-img img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
 </style>
 </head>
 
@@ -4541,7 +5611,9 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
         <a href="#diagnostico" class="nav-diag">Diagnóstico <em>Grátis</em></a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="pill" href="#contato">Solicitar orçamento <span class="arr"><svg viewBox="0 0 12 12" fill="none"
+      <a class="pill"
+        href="https://wa.me/5585986013207?text=Ol%C3%A1!%20Quero%20uma%20proposta%20de%20TV%20para%20hotel."
+        target="_blank">Falar com nossa equipe <span class="arr"><svg viewBox="0 0 12 12" fill="none"
             stroke="currentColor" stroke-width="1.6">
             <path d="M2 6h8M7 3l3 3-3 3" />
           </svg></span></a>
@@ -4553,21 +5625,42 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
     <!-- HERO -->
     <section class="hero hero-full" aria-labelledby="h1">
       <picture class="hero-bg hero-img" aria-hidden="true">
-        <source media="(max-width: 820px), (orientation: portrait)" srcset="assets/hero_vertical.webp">
-        <img src="assets/hero_horizontal.webp" alt="" fetchpriority="high">
+        <source media="(max-width: 820px), (orientation: portrait)" srcset="assets/hero-v.webp">
+        <img src="assets/hero-h.webp" alt="" fetchpriority="high">
       </picture>
-      <div class="wrap hero-in">
+      <!-- <div class="wrap hero-in">
         <div class="hero-copy">
           <span class="label rv">TECNOLOGIA E ENGENHARIA PARA HOTELARIA</span>
           <h1 id="h1" class="big h-hero rv">
             <span class="mask"><span class="w">Tecnologia inteligente</span></span>
             <span class="mask" style="--d:90ms"><span class="w">para uma hotelaria mais conectada.</span></span>
           </h1>
-          <p class="lead rv" style="--d:200ms">Conectividade, segurança, comunicação e automação integradas para tornar a operação do seu hotel mais eficiente e a experiência dos hóspedes ainda melhor.</p>
+          <p class="lead rv" style="--d:200ms">Conectividade, segurança, comunicação e automação integradas para tornar
+            a operação do seu hotel mais eficiente e a experiência dos hóspedes ainda melhor.</p>
           <div class="hero-ctas rv" style="--d:280ms">
             <a class="pill solid" href="#diagnostico">Fazer Diagnostico <span class="arr"><svg viewBox="0 0 12 12"
                   fill="none" stroke="currentColor" stroke-width="1.6">
                   <path d="M2 6h8M7 3l3 3-3 3" />
+                </svg></span></a>
+            <a class="pill" href="#plataforma">Saiba Mais</a>
+          </div>
+        </div>
+      </div> -->
+
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+
+          <h1 id="h1" class="big h-hero rv in" style="font-size: 29px;">
+            <span class="mask"><span class="w">TECNOLOGIA E ENGENHARIA PARA HOTELARIA</span></span>
+
+          </h1>
+          <p class="lead rv in" style="--d:200ms">Conectividade, segurança, comunicação e automação integradas para
+            tornar
+            a operação do seu hotel mais eficiente e a experiência dos hóspedes ainda melhor.</p>
+          <div class="hero-ctas rv in" style="--d:280ms">
+            <a class="pill solid" href="#diagnostico">Fazer Diagnostico <span class="arr"><svg viewBox="0 0 12 12"
+                  fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M2 6h8M7 3l3 3-3 3"></path>
                 </svg></span></a>
             <a class="pill" href="#plataforma">Saiba Mais</a>
           </div>
@@ -4578,10 +5671,29 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
 
     <section class="pillars" aria-label="Soluções">
       <ul class="wrap pillars-in">
-        <li><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.2" r=".8" fill="currentColor"/><path d="M2 9a14.5 14.5 0 0 1 20 0"/></svg></span><span><b>Conectividade</b>Redes GPON e Wi-Fi</span></li>
-        <li><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15 10.5"/></svg></span><span><b>Segurança</b>CFTV e monitoramento</span></li>
-        <li><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><b>Comunicação</b>Telefonia IP e PABX</span></li>
-        <li><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg></span><span><b>Automação</b>Smart Room e TV</span></li>
+        <li><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0" />
+              <circle cx="12" cy="19.2" r=".8" fill="currentColor" />
+              <path d="M2 9a14.5 14.5 0 0 1 20 0" />
+            </svg></span><span><b>Conectividade</b>Redes GPON e Wi-Fi</span></li>
+        <li><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z" />
+              <path d="M9 12l2.2 2.2L15 10.5" />
+            </svg></span><span><b>Segurança</b>CFTV e monitoramento</span></li>
+        <li><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path
+                d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+            </svg></span><span><b>Comunicação</b>Telefonia IP e PABX</span></li>
+        <li><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1" />
+              <circle cx="15" cy="7" r="1.8" />
+              <circle cx="9" cy="12" r="1.8" />
+              <circle cx="17" cy="17" r="1.8" />
+            </svg></span><span><b>Automação</b>Smart Room e TV</span></li>
       </ul>
     </section>
 
@@ -4611,15 +5723,15 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
     </section>
 
     <!-- WHY -->
-    <section class="sec" aria-labelledby="h-why">
+    <section class="sec sec-bg" aria-labelledby="h-why">
       <div class="wrap">
         <div class="sec-head vs-head">
           <span class="label rv">Corporativo</span>
-            <h2 id="h-why" class="big h-sec rv">
-              <span class="mask"><span class="w">Infraestrutura Tradicional</span></span>
-              <span class="mask" style="--d:90ms"><span class="w vs">vs</span></span>
-              <span class="mask" style="--d:180ms"><span class="w">Tecnologia Antena1</span></span>
-            </h2>
+          <h2 id="h-why" class="big h-sec rv">
+            <span class="mask"><span class="w">Infraestrutura Tradicional</span></span>
+            <span class="mask" style="--d:90ms"><span class="w vs">vs</span></span>
+            <span class="mask" style="--d:180ms"><span class="w">Tecnologia Antena1</span></span>
+          </h2>
         </div>
         <div class="compare">
           <div class="cmp cmp-old rv">
@@ -4628,32 +5740,33 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
               <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
                   </svg></i>
-                <div><b>Antena coletiva e coaxial antigos</b>
-                  <p>Sinal instável, canais fora do ar e peças de reposição cada vez mais caras.</p>
+                <div><b>Teia de cabos fragmentada</b>
+                  <p>Cabos coaxiais para TV, par trançado para internet e fios telefônicos antigos disputando espaço em tubulações saturadas.</p>
                 </div>
               </li>
               <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
                   </svg></i>
-                <div><b>Grade engessada</b>
-                  <p>Os mesmos canais para todo hóspede, sem os jogos, as notícias e os filmes que ele procura.</p>
+                <div><b>Salas técnicas saturadas</b>
+                  <p>Dezenas de racks e switches intermediários nos andares, gerando alto consumo de energia, aquecimento e risco de curto-circuito.</p>
                 </div>
               </li>
               <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
                   </svg></i>
-                <div><b>TV só para assistir</b>
-                  <p>Nenhuma mensagem do hotel, nenhum serviço, nenhuma receita na tela do quarto.</p>
+                <div><b>Wi-Fi instável e notas baixas</b>
+                  <p>Hóspedes e executivos enfrentando lentidão e quedas em horários de pico, gerando avaliações negativas no Booking e TripAdvisor.</p>
                 </div>
               </li>
               <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
                   </svg></i>
-                <div><b>Vários fornecedores</b>
-                  <p>A empresa de TV culpa a de internet, e a sua equipe perde tempo mediando o conflito.</p>
+                <div><b>Múltiplos fornecedores e impasses</b>
+                  <p>Empresa de TV culpa a de internet; a de telefonia não atende. Sua equipe perde tempo gerenciando conflitos técnicos.</p>
                 </div>
               </li>
             </ul>
+            <figure class="cmp-img"><img src="assets/outros.webp" width="1000" height="1026" alt="Rack de rede desorganizado, com cabos emaranhados" loading="lazy"></figure>
           </div>
           <div class="cmp cmp-new rv" style="--d:120ms">
             <span class="cmp-tag">Com a Antena1</span>
@@ -4661,32 +5774,33 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
               <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M3.5 8.5l3 3 6-7" />
                   </svg></i>
-                <div><b>Sinal digital em HD</b>
-                  <p>Entregue por IP, pelo coaxial que já existe ou pela rede própria do hotel.</p>
+                <div><b>Fibra única (triple play)</b>
+                  <p>Um único cabo de fibra óptica ultrafino leva internet gigabit, TV digital interativa e ramal IP diretamente ao quarto.</p>
                 </div>
               </li>
               <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M3.5 8.5l3 3 6-7" />
                   </svg></i>
-                <div><b>Grade sob medida</b>
-                  <p>Canais escolhidos para o perfil dos hóspedes da sua operação.</p>
+                <div><b>Rede passiva e sustentável</b>
+                  <p>Arquitetura 100% óptica e passiva (sem equipamentos elétricos nos corredores), reduzindo espaço físico e custos de energia em até 70%.</p>
                 </div>
               </li>
               <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M3.5 8.5l3 3 6-7" />
                   </svg></i>
-                <div><b>TV que trabalha pelo hotel</b>
-                  <p>Boas-vindas com o nome, room service e pesquisa de satisfação na tela.</p>
+                <div><b>Wi-Fi 6 de alta densidade</b>
+                  <p>Cobertura milimétrica em 100% dos quartos e áreas comuns, suportando múltiplos dispositivos sem perda de desempenho.</p>
                 </div>
               </li>
               <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M3.5 8.5l3 3 6-7" />
                   </svg></i>
-                <div><b>Um responsável, com SLA</b>
-                  <p>Projeto, implantação e suporte técnico centralizados na Antena1.</p>
+                <div><b>Responsabilidade e suporte centralizados</b>
+                  <p>Projeto de engenharia, implantação de ponta a ponta e suporte técnico com SLA rigoroso sob um único parceiro.</p>
                 </div>
               </li>
             </ul>
+            <figure class="cmp-img"><img src="assets/antena1.webp" width="1000" height="1026" alt="Rack de rede GPON instalado pela Antena1, com cabeamento organizado" loading="lazy"></figure>
           </div>
         </div>
       </div>
@@ -4695,17 +5809,25 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
     <!-- DIAGNOSTIC TEASER -->
     <div class="wrap diag-teaser-wrap">
       <a class="diag-teaser rv" href="#diagnostico">
-        <span class="dt-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 32a16 16 0 1 1 32 0" stroke="rgba(255,255,255,.18)" stroke-width="5" stroke-linecap="round"/><path d="M8 32a16 16 0 0 1 24.5-13.5" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M24 32l7-9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="32" r="3" fill="#fff"/></svg></span>
+        <span class="dt-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none">
+            <path d="M8 32a16 16 0 1 1 32 0" stroke="rgba(255,255,255,.18)" stroke-width="5" stroke-linecap="round" />
+            <path d="M8 32a16 16 0 0 1 24.5-13.5" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+            <path d="M24 32l7-9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="24" cy="32" r="3" fill="#fff" />
+          </svg></span>
         <span class="dt-copy">
           <b>Seu hotel oferece a experiência que o seu hóspede merece?</b>
           <span>Faça o diagnóstico gratuito: 10 perguntas, menos de 2 minutos e o dossiê técnico na hora.</span>
         </span>
-        <span class="pill solid dt-btn">Começar diagnóstico <span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span></span>
+        <span class="pill solid dt-btn">Começar diagnóstico <span class="arr"><svg viewBox="0 0 12 12" fill="none"
+              stroke="currentColor" stroke-width="1.6">
+              <path d="M2 6h8M7 3l3 3-3 3" />
+            </svg></span></span>
       </a>
     </div>
 
     <!-- MODELS -->
-    <section class="sec" id="modelos" aria-labelledby="h-modelos">
+    <section class="sec" id="modelos" aria-labelledby="h-modelos" style="    padding-top: 10px;">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -4715,7 +5837,9 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
               <!-- <span class="mask" style="--d:90ms"><span class="w">para a TV nova</span></span> -->
             </h2>
           </div>
-          <p class="rv" style="--d:200ms">100% Adaptável: Nossa tecnologia funciona na infraestrutura que o seu hotel já possui. Seja qual for a sua escolha, você monta uma grade de canais totalmente personalizada para o perfil do seu público.</p>
+          <p class="rv" style="--d:200ms">100% Adaptável: Nossa tecnologia funciona na infraestrutura que o seu hotel já
+            possui. Seja qual for a sua escolha, você monta uma grade de canais totalmente personalizada para o perfil
+            do seu público.</p>
         </div>
 
         <div class="models">
@@ -4759,8 +5883,7 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
 
           <article class="model rv">
             <div class="model-vis">
-              <img src="assets/modelo2.png" width="1920" height="1440" alt=""
-                loading="lazy">
+              <img src="assets/modelo2.png" width="1920" height="1440" alt="" loading="lazy">
               <div class="model-vis-in">
                 <strong>IP</strong>
                 <span class="label">IP → IP</span>
@@ -4796,7 +5919,8 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
             </div>
           </article>
         </div>
-        <p class="label more rv" style="width: 100%;display: flex;justify-content: center;">Também instalamos e mantemos TV coletiva tradicional, de qualquer marca ou modelo.</p>
+        <p class="label more rv" style="width: 100%;display: flex;justify-content: center;">Também instalamos e mantemos
+          TV coletiva tradicional, de qualquer marca ou modelo.</p>
 
         <div class="solucoes">
           <article class="solucao rv" style="--d:0ms">
@@ -4812,7 +5936,8 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
             <div class="solucao-body">
               <span class="label">WIFI</span>
               <h3>Conexão veloz</h3>
-              <p>Internet estável e de alta performance para hóspedes e equipe com cobertura em todas as áreas do hotel.</p>
+              <p>Internet estável e de alta performance para hóspedes e equipe com cobertura em todas as áreas do hotel.
+              </p>
             </div>
           </article>
           <article class="solucao rv" style="--d:0ms">
@@ -5160,90 +6285,6 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
       </div>
     </section>
 
-    <!-- PLATFORM -->
-    <section class="sec" id="plataforma" aria-labelledby="h-plat">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <span class="label rv">Plataforma interativa</span>
-            <h2 id="h-plat" class="big h-sec rv">
-              <span class="mask"><span class="w">O hotel inteiro</span></span>
-              <span class="mask" style="--d:90ms"><span class="w">na tela do quarto</span></span>
-            </h2>
-          </div>
-          <p class="rv" style="--d:200ms">Mais do que televisão: recepção, cardápio e guia do hotel, com o Antone, o
-            assistente digital, sempre à disposição do hóspede.</p>
-        </div>
-
-        <div class="plat">
-          <div class="demo rv">
-            <div class="tv" data-ui>
-              <div class="tv-bezel">
-                <div class="tv-screen">
-                  <img src="assets/produto-real.webp" width="1280" height="716" loading="lazy"
-                    alt="Tela de boas-vindas real da plataforma na TV do quarto, com menu de TV, aplicativos, serviços, restaurante e Wi-Fi">
-                </div>
-              </div>
-              <div class="tv-foot"></div>
-            </div>
-          </div>
-
-          <ul class="feat feat-cards">
-            <li class="rv">
-              <div class="fc-top"><span class="fc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c.6-3.4 3-5.6 6-5.6s5.4 2.2 6 5.6"/><path d="M17 6.5l1.4-1.4M18.6 10h2M17 13.5l1.4 1.4"/></svg></span><span class="v">No check-in</span></div>
-              <h3>Boas-vindas com o nome</h3>
-              <p>Mensagem para o hóspede ou paciente, direto na tela do quarto.</p>
-            </li>
-            <li class="rv" style="--d:60ms">
-              <div class="fc-top"><span class="fc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16"/><path d="M5.5 17a6.5 6.5 0 0 1 13 0"/><path d="M12 7.5V6M10.5 6h3"/><path d="M3 20h18"/></svg></span><span class="v">Controle ou QR</span></div>
-              <h3>Room service e governança</h3>
-              <p>Cardápio, pedidos de arrumação e agendamentos sem ligar para a recepção.</p>
-            </li>
-            <li class="rv" style="--d:120ms">
-              <div class="fc-top"><span class="fc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.5" width="18.4" height="12.5" rx="2"/><path d="M10.2 8.4v4.6l4-2.3z"/><path d="M8.5 20.2h7"/></svg></span><span class="v">Apps próprios</span></div>
-              <h3>Streaming do hóspede</h3>
-              <p>Ele entra com as próprias contas; tudo é apagado automaticamente no check-out.</p>
-            </li>
-
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- DEPLOYMENT -->
-    <section class="sec" id="implantacao" aria-labelledby="h-impl">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <span class="label rv">Implantação</span>
-            <h2 id="h-impl" class="big h-sec rv">
-              <span class="mask"><span class="w">Instalação limpa</span></span>
-              <span class="mask" style="--d:90ms"><span class="w">sem obras e sem quartos fechados</span></span>
-            </h2>
-          </div>
-          <p class="rv" style="--d:200ms">Zero interrupções! Usamos cabos ultrafinos que passam pelos dutos e tubulações que o hotel já tem. A instalação é feita por andar ou bloco, sem interferir nas suas reservas, sem sujeira e sem barulho, garantindo que o seu hotel continue funcionando normalmente.</p>
-        </div>
-        <ol class="steps timeline">
-          <li class="step rv"><span class="node">1</span><span class="tag"><span class="dot"></span>Gratuita</span>
-            <h3>Visita técnica</h3>
-            <p>Levantamento das TVs, do cabeamento e da rede do hotel.</p>
-          </li>
-          <li class="step rv" style="--d:90ms"><span class="node">2</span><span class="tag">Sob medida</span>
-            <h3>Projeto</h3>
-            <p>Escolha entre IP → RF e IP → IP, grade de canais e integração com o PMS.</p>
-          </li>
-          <li class="step rv" style="--d:180ms"><span class="node">3</span><span class="tag">Hotel aberto</span>
-            <h3>Instalação</h3>
-            <p>Andar por andar, pelos dutos existentes, sem quebrar paredes.</p>
-          </li>
-          <li class="step rv" style="--d:270ms"><span class="node">4</span><span class="tag">Com SLA</span>
-            <h3>Operação</h3>
-            <p>Suporte técnico e manutenção preventiva, com um único responsável.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <!-- DIAGNOSTIC -->
     <section class="sec diag-hl" id="diagnostico" aria-labelledby="h-diag">
       <div class="wrap">
@@ -5258,9 +6299,17 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
           <p class="rv" style="--d:200ms">10 perguntas, menos de 2 minutos. Ao final, você recebe o dossiê técnico:
             índice de eficiência, diagnóstico por dimensão e plano de modernização em ordem de prioridade.</p>
           <ul class="diag-badges rv" style="--d:260ms">
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5l3 3 6-7"/></svg>Gratuito</li>
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.6"/></svg>Menos de 2 minutos</li>
-            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1.8h5.2L12 4.6v9.6H4z"/><path d="M6 8h4M6 10.8h4"/></svg>Dossiê técnico na hora</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3.5 8.5l3 3 6-7" />
+              </svg>Gratuito</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="8" cy="8" r="6" />
+                <path d="M8 4.8V8l2.2 1.6" />
+              </svg>Menos de 2 minutos</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 1.8h5.2L12 4.6v9.6H4z" />
+                <path d="M6 8h4M6 10.8h4" />
+              </svg>Dossiê técnico na hora</li>
           </ul>
         </div>
 
@@ -5391,6 +6440,110 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
       </div>
     </section>
 
+
+    <!-- PLATFORM -->
+    <section class="sec sec-bg2" id="plataforma" aria-labelledby="h-plat">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="label rv">Plataforma interativa</span>
+            <h2 id="h-plat" class="big h-sec rv">
+              <span class="mask"><span class="w">O hotel inteiro</span></span>
+              <span class="mask" style="--d:90ms"><span class="w">na tela do quarto</span></span>
+            </h2>
+          </div>
+          <p class="rv" style="--d:200ms">Mais do que televisão: recepção, cardápio e guia do hotel, com o Antone, o
+            assistente digital, sempre à disposição do hóspede.</p>
+        </div>
+
+        <div class="plat">
+          <div class="demo rv">
+            <div class="tv" data-ui>
+              <div class="tv-bezel">
+                <div class="tv-screen">
+                  <img src="assets/produto-real.webp" width="1280" height="716" loading="lazy"
+                    alt="Tela de boas-vindas real da plataforma na TV do quarto, com menu de TV, aplicativos, serviços, restaurante e Wi-Fi">
+                </div>
+              </div>
+              <div class="tv-foot"></div>
+            </div>
+          </div>
+
+          <ul class="feat feat-cards">
+            <li class="rv">
+              <div class="fc-top"><span class="fc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="8" r="3.4" />
+                    <path d="M3 20c.6-3.4 3-5.6 6-5.6s5.4 2.2 6 5.6" />
+                    <path d="M17 6.5l1.4-1.4M18.6 10h2M17 13.5l1.4 1.4" />
+                  </svg></span><span class="v">No check-in</span></div>
+              <h3>Boas-vindas com o nome</h3>
+              <p>Mensagem para o hóspede ou paciente, direto na tela do quarto.</p>
+            </li>
+            <li class="rv" style="--d:60ms">
+              <div class="fc-top"><span class="fc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 17h16" />
+                    <path d="M5.5 17a6.5 6.5 0 0 1 13 0" />
+                    <path d="M12 7.5V6M10.5 6h3" />
+                    <path d="M3 20h18" />
+                  </svg></span><span class="v">Controle ou QR</span></div>
+              <h3>Room service e governança</h3>
+              <p>Cardápio, pedidos de arrumação e agendamentos sem ligar para a recepção.</p>
+            </li>
+            <li class="rv" style="--d:120ms">
+              <div class="fc-top"><span class="fc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.8" y="4.5" width="18.4" height="12.5" rx="2" />
+                    <path d="M10.2 8.4v4.6l4-2.3z" />
+                    <path d="M8.5 20.2h7" />
+                  </svg></span><span class="v">Apps próprios</span></div>
+              <h3>Streaming do hóspede</h3>
+              <p>Ele entra com as próprias contas; tudo é apagado automaticamente no check-out.</p>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPLOYMENT -->
+    <section class="sec" id="implantacao" aria-labelledby="h-impl">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="label rv">Implantação</span>
+            <h2 id="h-impl" class="big h-sec rv">
+              <span class="mask"><span class="w">Instalação limpa</span></span>
+              <span class="mask" style="--d:90ms"><span class="w">sem obras e sem quartos fechados</span></span>
+            </h2>
+          </div>
+          <p class="rv" style="--d:200ms">Zero interrupções! Usamos cabos ultrafinos que passam pelos dutos e tubulações
+            que o hotel já tem. A instalação é feita por andar ou bloco, sem interferir nas suas reservas, sem sujeira e
+            sem barulho, garantindo que o seu hotel continue funcionando normalmente.</p>
+        </div>
+        <ol class="steps timeline">
+          <li class="step rv"><span class="node">1</span><span class="tag"><span class="dot"></span>Gratuita</span>
+            <h3>Visita técnica</h3>
+            <p>Levantamento das TVs, do cabeamento e da rede do hotel.</p>
+          </li>
+          <li class="step rv" style="--d:90ms"><span class="node">2</span><span class="tag">Sob medida</span>
+            <h3>Projeto</h3>
+            <p>Escolha entre IP → RF e IP → IP, grade de canais e integração com o PMS.</p>
+          </li>
+          <li class="step rv" style="--d:180ms"><span class="node">3</span><span class="tag">Hotel aberto</span>
+            <h3>Instalação</h3>
+            <p>Andar por andar, pelos dutos existentes, sem quebrar paredes.</p>
+          </li>
+          <li class="step rv" style="--d:270ms"><span class="node">4</span><span class="tag">Com SLA</span>
+            <h3>Operação</h3>
+            <p>Suporte técnico e manutenção preventiva, com um único responsável.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
     <!-- FAQ -->
     <section class="sec" id="faq" aria-labelledby="h-faq">
       <div class="wrap faq-grid">
@@ -5400,7 +6553,7 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
                 class="w">FAQ</span></span></h2>
         </div>
         <div class="qa rv">
-          <details open>
+          <details>
             <summary>A implantação da fibra óptica exige interrupção das reservas e obras civis pesadas?<span class="pm"
                 aria-hidden="true"></span></summary>
             <p>Não. Por ser extremamente fina e maleável, a fibra óptica GPON aproveita os dutos existentes, eliminando
@@ -5490,16 +6643,29 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
     </div>
   </footer>
 
-  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Ativar modo claro" title="Ativar modo claro"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Ativar modo claro"
+    title="Ativar modo claro"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round">
+      <circle cx="12" cy="12" r="4.2" />
+      <path
+        d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+    </svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linejoin="round">
+      <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
+    </svg></button>
 
-<aside class="dock" aria-label="Contato rápido" data-dock>
-    <a class="fab" href="https://wa.me/5585986013207?text=Ol%C3%A1!%20Quero%20uma%20proposta%20de%20TV%20para%20hotel."
-      target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path
-          d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z" />
+  <aside class="dock" aria-label="Contato rápido" data-dock>
+    <a class="fab" href="#diagnostico" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+        <g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+          <path
+            d="M8 6.00067L21 6.00139M8 12.0007L21 12.0015M8 18.0007L21 18.0015M3.5 6H3.51M3.5 12H3.51M3.5 18H3.51M4 6C4 6.27614 3.77614 6.5 3.5 6.5C3.22386 6.5 3 6.27614 3 6C3 5.72386 3.22386 5.5 3.5 5.5C3.77614 5.5 4 5.72386 4 6ZM4 12C4 12.2761 3.77614 12.5 3.5 12.5C3.22386 12.5 3 12.2761 3 12C3 11.7239 3.22386 11.5 3.5 11.5C3.77614 11.5 4 11.7239 4 12ZM4 18C4 18.2761 3.77614 18.5 3.5 18.5C3.22386 18.5 3 18.2761 3 18C3 17.7239 3.22386 17.5 3.5 17.5C3.77614 17.5 4 17.7239 4 18Z"
+            stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </g>
       </svg>
-      <span>Falar com um engenheiro</span>
+      <span>Realizar diagnóstico</span>
     </a>
     <button class="dock-x" type="button" aria-label="Fechar" data-dock-x><svg viewBox="0 0 12 12" width="10" height="10"
         fill="none" stroke="currentColor" stroke-width="1.6">
@@ -5770,38 +6936,38 @@ html[data-theme="light"] .plat .feat-cards .v{background:rgba(63,212,232,.16)}
       }
       document.querySelector('[data-dock-x]').addEventListener('click', function () { closed = true; upd(); });
     })();
-  
-  /* light / dark mode toggle (default dark) */
-  (function () {
-    var btn = document.querySelector('[data-theme-toggle]'), root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
-    if (!btn) return;
-    /* mobile: the toggle lives in the header, next to the CTA */
-    var headIn = document.querySelector('.head-in'), headCta = headIn && headIn.querySelector('.pill'), mq = matchMedia('(max-width: 820px)');
-    function place() {
-      if (!headIn || !headCta) return;
-      if (mq.matches) { headIn.insertBefore(btn, headCta); btn.classList.add('in-head'); }
-      else { document.body.appendChild(btn); btn.classList.remove('in-head'); }
-    }
-    (mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place));
-    place();
-    function sync() {
-      var light = root.getAttribute('data-theme') === 'light';
-      btn.setAttribute('aria-pressed', light);
-      var t = light ? 'Ativar modo escuro' : 'Ativar modo claro';
-      btn.setAttribute('aria-label', t); btn.title = t;
-      if (meta) meta.setAttribute('content', light ? '#F5F7FB' : '#070B1E');
-    }
-    btn.addEventListener('click', function () {
-      var light = root.getAttribute('data-theme') !== 'light';
-      root.classList.add('theme-anim');
-      if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
-      try { localStorage.setItem('a1-theme', light ? 'light' : 'dark'); } catch (e) {}
+
+    /* light / dark mode toggle (default dark) */
+    (function () {
+      var btn = document.querySelector('[data-theme-toggle]'), root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+      if (!btn) return;
+      /* mobile: the toggle lives in the header, next to the CTA */
+      var headIn = document.querySelector('.head-in'), headCta = headIn && headIn.querySelector('.pill'), mq = matchMedia('(max-width: 820px)');
+      function place() {
+        if (!headIn || !headCta) return;
+        if (mq.matches) { headIn.insertBefore(btn, headCta); btn.classList.add('in-head'); }
+        else { document.body.appendChild(btn); btn.classList.remove('in-head'); }
+      }
+      (mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place));
+      place();
+      function sync() {
+        var light = root.getAttribute('data-theme') === 'light';
+        btn.setAttribute('aria-pressed', light);
+        var t = light ? 'Ativar modo escuro' : 'Ativar modo claro';
+        btn.setAttribute('aria-label', t); btn.title = t;
+        if (meta) meta.setAttribute('content', light ? '#F5F7FB' : '#070B1E');
+      }
+      btn.addEventListener('click', function () {
+        var light = root.getAttribute('data-theme') !== 'light';
+        root.classList.add('theme-anim');
+        if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+        try { localStorage.setItem('a1-theme', light ? 'light' : 'dark'); } catch (e) { }
+        sync();
+        setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
+      });
       sync();
-      setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
-    });
-    sync();
-  })();
-</script>
+    })();
+  </script>
 </body>
 
 </html>
