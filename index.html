@@ -12,11 +12,6 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#070B1E">
-  <script>
-    (function () {
-      try { if (localStorage.getItem('a1-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) { }
-    })();
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
@@ -1731,53 +1726,6 @@
       font-weight: 600
     }
 
-    .dr-actions {
-      margin-top: 24px;
-      counter-reset: a
-    }
-
-    .dr-actions li {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 16px;
-      align-items: start;
-      padding: 20px 0;
-      border-top: 1px solid var(--line)
-    }
-
-    .dr-actions li:last-child {
-      border-bottom: 1px solid var(--line)
-    }
-
-    .dr-actions li::before {
-      counter-increment: a;
-      content: counter(a, decimal-leading-zero);
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--line-2);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--cyan)
-    }
-
-    .dr-actions p {
-      padding-top: 9px;
-      color: var(--soft)
-    }
-
-    .dr-actions b {
-      color: var(--text);
-      font-weight: 600
-    }
-
-    .dr-none {
-      margin-top: 20px;
-      color: var(--soft)
-    }
-
     .dr-gains {
       grid-template-columns: repeat(3, 1fr);
       margin-top: 28px
@@ -1858,7 +1806,7 @@
 
     /* partners */
     .partners {
-      padding: clamp(72px, 9vw, 120px) 0 clamp(64px, 8vw, 104px)
+      padding: clamp(72px, 9vw, 120px) 0 clamp(64px, 8vw, 104px);
     }
 
     .partners-t {
@@ -1870,7 +1818,7 @@
       font-size: clamp(18px, 1.6vw, 22px);
       font-weight: 500;
       letter-spacing: -.01em;
-      color: var(--soft);
+      color: var(--bg-2);
       max-width: 44ch;
       margin: 0 auto
     }
@@ -1883,22 +1831,32 @@
     }
 
     .partner-grid {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: 12px;
+      --cols: 6;
+      --gap: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--gap);
       margin-top: clamp(36px, 4vw, 56px)
     }
 
     .partner {
+      flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
       display: grid;
       place-items: center;
       min-width: 0;
       aspect-ratio: 4/3;
       border-radius: 18px;
-      background: var(--card);
+      /* background: var(--card); */
       border: 1px solid var(--line);
       padding: 18px;
-      transition: border-color .35s ease, background-color .35s ease, transform .5s var(--ease)
+      transition: border-color .35s ease, background-color .35s ease, transform .5s var(--ease);
+
+      box-shadow: inset 0px 0px 5px 0px var(--bg-2);
+    }
+
+    .label.white {
+      color: var(--bg-2);
     }
 
     .partner img {
@@ -1907,10 +1865,10 @@
       width: auto;
       height: auto;
       object-fit: contain;
-      filter: grayscale(1) invert(1) brightness(1.35) contrast(1.15);
-      mix-blend-mode: screen;
+      /* filter: grayscale(1) invert(1) brightness(1.35) contrast(1.15); */
+      /* mix-blend-mode: screen; */
       opacity: .72;
-      transition: opacity .35s ease, transform .5s var(--ease)
+      transition: opacity .35s ease, transform .5s var(--ease);
     }
 
     .partner img.mono {
@@ -1923,8 +1881,7 @@
     }
 
     .partner:hover {
-      border-color: rgba(255, 255, 255, .26);
-      background: var(--card-2);
+      box-shadow: inset 0px 0px 8px 0px var(--bg-2);
       transform: translateY(-3px)
     }
 
@@ -2355,7 +2312,7 @@
       }
 
       .partner-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr))
+        --cols: 4
       }
 
       .steps {
@@ -2453,8 +2410,8 @@
       }
 
       .partner-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px
+        --cols: 2;
+        --gap: 8px
       }
 
       .partner {
@@ -3105,7 +3062,7 @@
 
     /* partners */
     .partners {
-      background: var(--bg-2);
+      background: var(--grey);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       padding: clamp(48px, 6vw, 80px) 0
@@ -3283,10 +3240,6 @@
       border-radius: 16px;
       background: rgba(47, 111, 237, .14);
       border-color: rgba(47, 111, 237, .45)
-    }
-
-    .dr-actions li::before {
-      border-radius: 10px
     }
 
     .dr-tier,
@@ -3609,7 +3562,6 @@
     .cmp {
       border-radius: 18px;
       padding: clamp(24px, 3vw, 40px);
-      border: 1px solid var(--line)
     }
 
     .cmp-old {
@@ -3617,24 +3569,8 @@
     }
 
     .cmp-new {
-      background: var(--bg-2);
-      border-color: rgba(74, 132, 255, .45);
       position: relative;
       overflow: hidden
-    }
-
-    .cmp-new::after {
-      content: "";
-      position: absolute;
-      right: -80px;
-      top: -80px;
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      background: var(--cyan);
-      opacity: .12;
-      filter: blur(50px);
-      pointer-events: none
     }
 
     .cmp-tag {
@@ -5005,264 +4941,9 @@
       border-color: var(--on-cyan)
     }
 
-    /* ================= modo claro ================= */
+    /* ================= cores base ================= */
     :root {
       --accent-text: var(--cyan)
-    }
-
-    html[data-theme="light"] {
-      --bg: #F5F7FB;
-      --bg-2: #EAF0FA;
-      --card: #FFFFFF;
-      --card-2: #F3F6FD;
-      --line: rgba(16, 28, 72, .10);
-      --line-2: rgba(16, 28, 72, .18);
-      --text: #0B1430;
-      --soft: #34405F;
-      --dim: #5D6886;
-      --grey: #0B1430;
-      --blue-l: #2F5BD8;
-      --accent-text: #0A8FA3;
-      color-scheme: light;
-    }
-
-    /* dark islands: header, video hero and footer keep the dark palette */
-    html[data-theme="light"] :is(.head, .hero-full, .foot, .model-vis) {
-      --bg: #070B1E;
-      --bg-2: #0A1029;
-      --card: #0E1534;
-      --card-2: #131C42;
-      --line: rgba(143, 170, 255, .12);
-      --line-2: rgba(143, 170, 255, .24);
-      --text: #F3F6FF;
-      --soft: #C5CEEB;
-      --dim: #8A95BA;
-      --grey: #F3F6FF;
-      --blue-l: #9DB8FF;
-      --accent-text: var(--cyan);
-      color: var(--text)
-    }
-
-    html[data-theme="light"] .foot {
-      background: #070B1E
-    }
-
-    html[data-theme="light"] body {
-      background: var(--bg);
-      color: var(--text)
-    }
-
-    html[data-theme="light"] body::before {
-      background:
-        radial-gradient(900px 600px at 0% 0%, rgba(47, 111, 237, .10), transparent 70%),
-        radial-gradient(700px 500px at 100% 30%, rgba(63, 212, 232, .10), transparent 70%),
-        radial-gradient(rgba(16, 28, 72, .09) 1px, transparent 1.2px) 0 0 / 26px 26px
-    }
-
-    /* accent text needs a deeper teal on white */
-    html[data-theme="light"] :is(.feat .v, .dq-cat, .diag-badges svg, .dt-icon, .cmp-new .ic) {
-      color: var(--accent-text)
-    }
-
-    html[data-theme="light"] .dr-actions li::before {
-      color: var(--accent-text)
-    }
-
-    html[data-theme="light"] .big .w.vs {
-      color: var(--accent-text)
-    }
-
-    html[data-theme="light"] .nav a.on {
-      color: var(--cyan)
-    }
-
-    /* surfaces that were hard-coded dark */
-    html[data-theme="light"] .model {
-      background: var(--card);
-      border-color: var(--line)
-    }
-
-    html[data-theme="light"] .model-body>p,
-    html[data-theme="light"] .model-info dd {
-      color: var(--soft)
-    }
-
-    html[data-theme="light"] .cmp-old {
-      background: #fff
-    }
-
-    html[data-theme="light"] .cmp-new {
-      background: linear-gradient(160deg, rgba(63, 212, 232, .22), rgba(47, 111, 237, .06) 60%), #fff;
-      border-color: rgba(10, 143, 163, .45)
-    }
-
-    html[data-theme="light"] .cmp-new p {
-      color: var(--soft)
-    }
-
-    html[data-theme="light"] .timeline .node {
-      color: var(--text);
-      background: var(--card)
-    }
-
-    html[data-theme="light"] .opt {
-      background: #fff
-    }
-
-    html[data-theme="light"] .opt:hover {
-      background: var(--card-2)
-    }
-
-    html[data-theme="light"] .dq,
-    html[data-theme="light"] .demo {
-      background: var(--card)
-    }
-
-    html[data-theme="light"] .sec.diag-hl {
-      background:
-        radial-gradient(900px 520px at 50% 0%, rgba(63, 212, 232, .22), transparent 70%),
-        radial-gradient(700px 500px at 85% 80%, rgba(47, 111, 237, .08), transparent 70%), var(--bg-2)
-    }
-
-    html[data-theme="light"] .diag-hl .dq {
-      box-shadow: 0 0 0 6px rgba(63, 212, 232, .10), 0 30px 80px rgba(47, 111, 237, .12)
-    }
-
-    html[data-theme="light"] .diag-teaser {
-      background: linear-gradient(110deg, rgba(63, 212, 232, .28), rgba(47, 111, 237, .10) 70%), #fff;
-      box-shadow: 0 20px 60px rgba(47, 111, 237, .10)
-    }
-
-    html[data-theme="light"] .dt-icon {
-      background: #0E1534
-    }
-
-    html[data-theme="light"] .diag-badges li {
-      background: rgba(63, 212, 232, .14);
-      border-color: rgba(10, 143, 163, .35)
-    }
-
-    html[data-theme="light"] .qa .pm {
-      border-color: var(--line-2)
-    }
-
-    html[data-theme="light"] .step {
-      background: var(--card)
-    }
-
-    html[data-theme="light"] .facts div {
-      border-top-color: var(--line-2)
-    }
-
-    /* white logos (channels, partners) stay on dark tiles */
-    html[data-theme="light"] :is(.ch, .partner) {
-      background: #0E1534;
-      border-color: rgba(143, 170, 255, .14)
-    }
-
-    html[data-theme="light"] .ch:hover {
-      background: #131C42
-    }
-
-    html[data-theme="light"] .ch span {
-      color: #8A95BA
-    }
-
-    /* the toggle */
-    .theme-toggle {
-      position: fixed;
-      left: 20px;
-      bottom: 20px;
-      z-index: 45;
-      display: grid;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      border: 1px solid var(--line-2);
-      background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
-      transition: background-color .3s ease, border-color .3s ease, transform .2s var(--ease)
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--cyan)
-    }
-
-    .theme-toggle:active {
-      transform: scale(.94)
-    }
-
-    .theme-toggle svg {
-      width: 22px;
-      height: 22px;
-      grid-area: 1 / 1;
-      transition: opacity .3s ease, transform .45s var(--ease)
-    }
-
-    .theme-toggle .ic-moon {
-      opacity: 0;
-      transform: rotate(-60deg) scale(.6)
-    }
-
-    html[data-theme="light"] .theme-toggle {
-      box-shadow: 0 12px 32px rgba(16, 28, 72, .14)
-    }
-
-    html[data-theme="light"] .theme-toggle .ic-sun {
-      opacity: 0;
-      transform: rotate(60deg) scale(.6)
-    }
-
-    html[data-theme="light"] .theme-toggle .ic-moon {
-      opacity: 1;
-      transform: none
-    }
-
-    .theme-anim,
-    .theme-anim * {
-      transition: background-color .4s ease, color .4s ease, border-color .4s ease !important
-    }
-
-    @media (max-width: 820px) {
-      .theme-toggle {
-        left: 12px;
-        bottom: 78px;
-        width: 46px;
-        height: 46px;
-        border-radius: 12px
-      }
-    }
-
-    .theme-toggle.in-head {
-      position: static;
-      flex: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      box-shadow: none;
-      margin-left: auto
-    }
-
-    .theme-toggle.in-head svg {
-      width: 20px;
-      height: 20px
-    }
-
-    .theme-toggle.in-head+.pill {
-      margin-left: 0
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .theme-toggle svg {
-        transition: none
-      }
-    }
-
-    html[data-theme="light"] .head.scrolled .head-in {
-      background: rgba(7, 11, 30, .96)
     }
 
     /* diagnóstico: sem botão "Próxima", voltar centralizado */
@@ -5358,21 +5039,6 @@
       line-height: 1.6
     }
 
-    html[data-theme="light"] .plat .feat-cards .fc-ic {
-      color: var(--accent-text);
-      background: rgba(63, 212, 232, .14);
-      border-color: rgba(10, 143, 163, .35)
-    }
-
-    html[data-theme="light"] .plat .feat-cards li:hover .fc-ic {
-      color: #061016;
-      background: var(--cyan)
-    }
-
-    html[data-theme="light"] .plat .feat-cards .v {
-      background: rgba(63, 212, 232, .16)
-    }
-
     @media (max-width: 560px) {
       .plat .feat-cards h3 {
         min-height: 0
@@ -5402,8 +5068,7 @@
     }
 
     /* questionário: mesma paleta do bloco final (fundo ciano, texto azul-escuro) */
-    .dq,
-    html[data-theme="light"] .dq {
+    .dq {
       --text: var(--on-cyan);
       --soft: rgba(6, 16, 22, .78);
       --dim: rgba(6, 16, 22, .62);
@@ -5578,22 +5243,196 @@
     .dq .t-good {
       color: var(--on-cyan)
     }
-  
-/* seção Corporativo: imagem de fundo */
-.sec-bg{position:relative;isolation:isolate;overflow:hidden}
-.sec-bg::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/fundo1.webp) center / cover no-repeat;opacity:.05;pointer-events:none}
 
-/* seção Plataforma: imagem de fundo */
-.sec-bg2{position:relative;isolation:isolate;overflow:hidden}
-.sec-bg2::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/fundo2.webp) center / cover no-repeat;opacity:.05;pointer-events:none}
+    /* hero: degradê só vertical, escuro em cima e embaixo */
+    .hero-full .hero-bg::after,
+    .hero-full .hero-img::after {
+      background: linear-gradient(180deg, rgba(7, 11, 30, .85) 0%, rgba(7, 11, 30, .25) 28%, rgba(7, 11, 30, .1) 50%, rgba(7, 11, 30, .55) 75%, rgba(7, 11, 30, .97) 100%)
+    }
 
-/* comparativo: foto dentro do card "Com a Antena1" */
-.cmp{display:flex;flex-direction:column}
-.cmp .cmp-tag{align-self:flex-start}
-.cmp ul{margin-bottom:28px}
-.cmp-img{position:relative;z-index:1;margin:auto 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);aspect-ratio:16/10}
-.cmp-img img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
-</style>
+    @media (max-width: 820px) {
+
+      .hero-full .hero-bg::after,
+      .hero-full .hero-img::after {
+        background: linear-gradient(180deg, rgba(7, 11, 30, .85) 0%, rgba(7, 11, 30, .2) 26%, rgba(7, 11, 30, .1) 42%, rgba(7, 11, 30, .7) 68%, rgba(7, 11, 30, .98) 100%)
+      }
+    }
+
+    /* seção Corporativo: imagem de fundo */
+    .sec-bg {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden
+    }
+
+    .sec-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: url(assets/fundo1.webp) center / cover no-repeat;
+      opacity: .05;
+      pointer-events: none
+    }
+
+    /* seção Plataforma: imagem de fundo */
+    .sec-bg2 {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden
+    }
+
+    .sec-bg2::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: url(assets/fundo2.webp) center / cover no-repeat;
+      opacity: .05;
+      pointer-events: none
+    }
+
+    /* comparativo: foto dentro do card "Com a Antena1" */
+    .cmp {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(28px, 4vw, 56px);
+      margin-top: clamp(40px, 5vw, 64px)
+    }
+
+    .cmp .cmp-tag {
+      align-self: flex-start
+    }
+
+    .cmp ul {
+      margin: 0;
+      gap: clamp(22px, 2.4vw, 30px)
+    }
+
+    .cmp-img {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line-2);
+      aspect-ratio: 4/3
+    }
+
+    @media (max-width: 900px) {
+      .cmp {
+        grid-template-columns: 1fr;
+        gap: 28px
+      }
+
+      .cmp-img {
+        aspect-ratio: 16/10
+      }
+    }
+
+    @media (max-width: 560px) {
+      .cmp {
+        padding: 0
+      }
+
+      .cmp ul {
+        gap: 20px
+      }
+
+      .cmp b {
+        font-size: 17px
+      }
+
+      .cmp p {
+        font-size: 15px
+      }
+    }
+
+    /* parceiros: título no mesmo tamanho dos títulos de seção (.h-sec) */
+    .partners-t {
+      font-family: var(--display);
+      font-size: clamp(34px, 4.4vw, 64px);
+      font-weight: 600;
+      letter-spacing: -.025em;
+      line-height: 1.02
+    }
+
+    .partners-t .label {
+      letter-spacing: .14em;
+      line-height: normal
+    }
+
+    /* ===== seções alternadas: escuro / claro ===== */
+    .theme-light {
+      --bg: #F5F7FB;
+      --bg-2: #EAF0FA;
+      --card: #FFFFFF;
+      --card-2: #F3F6FD;
+      --line: rgba(16, 28, 72, .10);
+      --line-2: rgba(16, 28, 72, .18);
+      --text: #0B1430;
+      --soft: #34405F;
+      --dim: #5D6886;
+      --grey: #0B1430;
+      --blue-l: #2F5BD8;
+      --accent-text: #0A8FA3;
+      background: var(--bg);
+      color: var(--text);
+      color-scheme: light
+    }
+
+    /* cards ganham contorno suave sobre o fundo claro */
+    .theme-light :is(.model, .demo, .plat .feat-cards li) {
+      box-shadow: 0 18px 50px rgba(16, 28, 72, .08)
+    }
+
+    /* destaques em ciano precisam de um tom mais escuro no claro */
+    .theme-light :is(.feat .v, .big .w.vs, .plat .feat-cards .fc-ic) {
+      color: var(--accent-text)
+    }
+
+    .theme-light .plat .feat-cards .fc-ic {
+      background: rgba(63, 212, 232, .14);
+      border-color: rgba(10, 143, 163, .35)
+    }
+
+    .theme-light .plat .feat-cards li:hover .fc-ic {
+      color: #061016;
+      background: var(--cyan)
+    }
+
+    .theme-light .plat .feat-cards .v {
+      background: rgba(63, 212, 232, .16)
+    }
+
+    .theme-light .qa summary:hover {
+      color: var(--dim)
+    }
+
+    /* foto dos modelos continua escura (texto branco sobre imagem) */
+    .theme-light .model-vis,
+    .theme-light .tv-screen {
+      --text: #F3F6FF;
+      --soft: #C5CEEB;
+      --line: rgba(143, 170, 255, .12);
+      color: var(--text)
+    }
+
+    /* textura de fundo quase invisível no claro */
+    .theme-light.sec-bg::before,
+    .theme-light.sec-bg2::before {
+      opacity: .04;
+      filter: grayscale(1)
+    }
+
+    .cmp-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%
+    }
+  </style>
 </head>
 
 <body>
@@ -5604,11 +5443,10 @@
       <a class="logo" href="#topo" aria-label="Antena1 Hotel TV, início"><img class="logo-img" src="assets/logo.png"
           alt="Antena1" width="525" height="117"></a>
       <nav class="nav" aria-label="Seções">
-        <a href="#modelos">Modelos</a>
-        <a href="#canais">Canais</a>
+        <a href="#modelos">Soluções</a>
+        <a href="#diagnostico" class="nav-diag">Diagnóstico <em>Grátis</em></a>
         <a href="#plataforma">Plataforma</a>
         <a href="#implantacao">Implantação</a>
-        <a href="#diagnostico" class="nav-diag">Diagnóstico <em>Grátis</em></a>
         <a href="#faq">FAQ</a>
       </nav>
       <a class="pill"
@@ -5651,7 +5489,7 @@
         <div class="hero-copy">
 
           <h1 id="h1" class="big h-hero rv in" style="font-size: 29px;">
-            <span class="mask"><span class="w">TECNOLOGIA E ENGENHARIA PARA HOTELARIA</span></span>
+            <span class="mask"><span class="w">TECNOLOGIA E INOVAÇÃO PARA HOSTEIS</span></span>
 
           </h1>
           <p class="lead rv in" style="--d:200ms">Conectividade, segurança, comunicação e automação integradas para
@@ -5676,48 +5514,71 @@
               <path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0" />
               <circle cx="12" cy="19.2" r=".8" fill="currentColor" />
               <path d="M2 9a14.5 14.5 0 0 1 20 0" />
-            </svg></span><span><b>Conectividade</b>Redes GPON e Wi-Fi</span></li>
-        <li><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            </svg></span><span><b>Infraestrutura de Rede</b> Fibra e Wi-fi</span></li>
+        <li><span class="pi">
+
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+              <g id="SVGRepo_iconCarrier">
+                <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                <rect x="3" y="7" width="18" height="14" rx="1" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round"></rect>
+                <path d="M13 7L17 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                </path>
+                <path d="M11 7L7 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                </path>
+              </g>
+            </svg>
+
+          </span><span><b>Tv Interativa</b>Satélite e IP</span></li>
+        <li><span class="pi">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z" />
               <path d="M9 12l2.2 2.2L15 10.5" />
-            </svg></span><span><b>Segurança</b>CFTV e monitoramento</span></li>
+            </svg>
+
+          </span><span><b>Segurança </b>CFTV IP</span></li>
         <li><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path
                 d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-            </svg></span><span><b>Comunicação</b>Telefonia IP e PABX</span></li>
-        <li><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1" />
-              <circle cx="15" cy="7" r="1.8" />
-              <circle cx="9" cy="12" r="1.8" />
-              <circle cx="17" cy="17" r="1.8" />
-            </svg></span><span><b>Automação</b>Smart Room e TV</span></li>
+            </svg></span><span><b>Comunicação </b>Telefonia IP</span></li>
       </ul>
     </section>
 
     <section class="partners" aria-labelledby="h-parc">
       <div class="wrap">
-        <p id="h-parc" class="partners-t rv"><span class="label">Parceiros</span>Redes hoteleiras que já operam com
-          infraestrutura GPON instalada pela Antena1.</p>
+        <p id="h-parc" class="partners-t rv"><span class="label white">Parceiros</span>Clientes atendidos pela Antena1.
+        </p>
         <ul class="partner-grid">
-          <li class="partner rv" style="--d:0ms"><img src="assets/parceiros/vila-gale-trim.png" alt="Vila Galé Hotéis"
+          <li class="partner rv" style="--d:0ms"><img src="assets/parceiros/2/vila-gale.png" alt="Vila Galé Hotéis"
               loading="lazy"></li>
-          <li class="partner rv" style="--d:50ms"><img src="assets/parceiros/beach-park-trim.png" alt="Beach Park"
+          <li class="partner rv" style="--d:50ms"><img src="assets/parceiros/2/beach-park.png" alt="Beach Park"
               loading="lazy"></li>
-          <li class="partner rv" style="--d:100ms"><img src="assets/parceiros/gran-marquise-trim.png"
+          <li class="partner rv" style="--d:100ms"><img src="assets/parceiros/2/gran-marquise.png"
               alt="Hotel Gran Marquise" loading="lazy"></li>
-          <li class="partner rv" style="--d:150ms"><img src="assets/parceiros/holiday-inn-trim.png" alt="Holiday Inn"
+          <li class="partner rv" style="--d:150ms"><img src="assets/parceiros/2/holiday-inn.png" alt="Holiday Inn"
               loading="lazy"></li>
-          <li class="partner rv" style="--d:200ms"><img src="assets/parceiros/magna-praia-trim.png"
-              alt="Magna Praia Hotel" loading="lazy"></li>
-          <li class="partner rv" style="--d:250ms"><img class="mono" src="assets/parceiros/praiamar-mono.png"
+          <li class="partner rv" style="--d:200ms"><img src="assets/parceiros/2/magna-praia.png" alt="Magna Praia Hotel"
+              loading="lazy"></li>
+          <li class="partner rv" style="--d:250ms"><img class="mono" src="assets/parceiros/2/praiamar.png"
               alt="Praiamar Natal Hotel &amp; Convention" loading="lazy"></li>
-          <li class="partner rv" style="--d:300ms"><img class="mono big" src="assets/parceiros/praia-centro-mono.png"
+          <li class="partner rv" style="--d:300ms"><img class="mono big" src="assets/parceiros/2/praia-centro.png"
               alt="Praia Centro Hotel" loading="lazy"></li>
-          <li class="partner rv" style="--d:350ms"><img class="mono" src="assets/parceiros/ocean-palace-mono.png"
+          <li class="partner rv" style="--d:350ms"><img class="mono" src="assets/parceiros/2/ocean-palace.png"
               alt="Ocean Palace Beach Resort &amp; Bungalows" loading="lazy"></li>
+          <li class="partner rv" style="--d:400ms"><img src="assets/parceiros/2/ibis.svg" alt="ibis" loading="lazy">
+          </li>
+          <li class="partner rv" style="--d:450ms"><img src="assets/parceiros/2/unimed.png" alt="Unimed" loading="lazy">
+          </li>
+          <li class="partner rv" style="--d:500ms"><img src="assets/parceiros/2/aviva.svg" alt="Aviva" loading="lazy">
+          </li>
+          <li class="partner rv" style="--d:550ms"><img src="assets/parceiros/2/br.svg" alt="BR" loading="lazy"></li>
         </ul>
       </div>
     </section>
@@ -5728,81 +5589,52 @@
         <div class="sec-head vs-head">
           <span class="label rv">Corporativo</span>
           <h2 id="h-why" class="big h-sec rv">
-            <span class="mask"><span class="w">Infraestrutura Tradicional</span></span>
-            <span class="mask" style="--d:90ms"><span class="w vs">vs</span></span>
-            <span class="mask" style="--d:180ms"><span class="w">Tecnologia Antena1</span></span>
+            <span class="mask"><span class="w">Infraestrutura GPON</span></span>
           </h2>
         </div>
-        <div class="compare">
-          <div class="cmp cmp-old rv">
-            <span class="cmp-tag">Hoje, em muitos hotéis</span>
-            <ul>
-              <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
-                  </svg></i>
-                <div><b>Teia de cabos fragmentada</b>
-                  <p>Cabos coaxiais para TV, par trançado para internet e fios telefônicos antigos disputando espaço em tubulações saturadas.</p>
-                </div>
-              </li>
-              <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
-                  </svg></i>
-                <div><b>Salas técnicas saturadas</b>
-                  <p>Dezenas de racks e switches intermediários nos andares, gerando alto consumo de energia, aquecimento e risco de curto-circuito.</p>
-                </div>
-              </li>
-              <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
-                  </svg></i>
-                <div><b>Wi-Fi instável e notas baixas</b>
-                  <p>Hóspedes e executivos enfrentando lentidão e quedas em horários de pico, gerando avaliações negativas no Booking e TripAdvisor.</p>
-                </div>
-              </li>
-              <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
-                  </svg></i>
-                <div><b>Múltiplos fornecedores e impasses</b>
-                  <p>Empresa de TV culpa a de internet; a de telefonia não atende. Sua equipe perde tempo gerenciando conflitos técnicos.</p>
-                </div>
-              </li>
-            </ul>
-            <figure class="cmp-img"><img src="assets/outros.webp" width="1000" height="1026" alt="Rack de rede desorganizado, com cabos emaranhados" loading="lazy"></figure>
-          </div>
-          <div class="cmp cmp-new rv" style="--d:120ms">
-            <span class="cmp-tag">Com a Antena1</span>
-            <ul>
-              <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M3.5 8.5l3 3 6-7" />
-                  </svg></i>
-                <div><b>Fibra única (triple play)</b>
-                  <p>Um único cabo de fibra óptica ultrafino leva internet gigabit, TV digital interativa e ramal IP diretamente ao quarto.</p>
-                </div>
-              </li>
-              <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M3.5 8.5l3 3 6-7" />
-                  </svg></i>
-                <div><b>Rede passiva e sustentável</b>
-                  <p>Arquitetura 100% óptica e passiva (sem equipamentos elétricos nos corredores), reduzindo espaço físico e custos de energia em até 70%.</p>
-                </div>
-              </li>
-              <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M3.5 8.5l3 3 6-7" />
-                  </svg></i>
-                <div><b>Wi-Fi 6 de alta densidade</b>
-                  <p>Cobertura milimétrica em 100% dos quartos e áreas comuns, suportando múltiplos dispositivos sem perda de desempenho.</p>
-                </div>
-              </li>
-              <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M3.5 8.5l3 3 6-7" />
-                  </svg></i>
-                <div><b>Responsabilidade e suporte centralizados</b>
-                  <p>Projeto de engenharia, implantação de ponta a ponta e suporte técnico com SLA rigoroso sob um único parceiro.</p>
-                </div>
-              </li>
-            </ul>
-            <figure class="cmp-img"><img src="assets/antena1.webp" width="1000" height="1026" alt="Rack de rede GPON instalado pela Antena1, com cabeamento organizado" loading="lazy"></figure>
-          </div>
+
+
+        <div class="cmp cmp-new rv" style="--d:120ms">
+         
+          <figure class="cmp-img"><img src="assets/antena1.webp" width="1000" height="1026"
+              alt="Rack de rede GPON instalado pela Antena1, com cabeamento organizado" loading="lazy"></figure>
+
+               <ul>
+            <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3.5 8.5l3 3 6-7" />
+                </svg></i>
+              <div><b>Fibra única (triple play)</b>
+                <p>Um único cabo de fibra óptica ultrafino leva internet gigabit, TV digital interativa e ramal IP
+                  diretamente ao quarto.</p>
+              </div>
+            </li>
+            <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3.5 8.5l3 3 6-7" />
+                </svg></i>
+              <div><b>Rede passiva e sustentável</b>
+                <p>Arquitetura 100% óptica e passiva (sem equipamentos elétricos nos corredores), reduzindo espaço
+                  físico e custos de energia em até 70%.</p>
+              </div>
+            </li>
+            <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3.5 8.5l3 3 6-7" />
+                </svg></i>
+              <div><b>Wi-Fi 6 de alta densidade</b>
+                <p>Cobertura milimétrica em 100% dos quartos e áreas comuns, suportando múltiplos dispositivos sem
+                  perda de desempenho.</p>
+              </div>
+            </li>
+            <li><i class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3.5 8.5l3 3 6-7" />
+                </svg></i>
+              <div><b>Responsabilidade e suporte centralizados</b>
+                <p>Projeto de engenharia, implantação de ponta a ponta e suporte técnico com SLA rigoroso sob um único
+                  parceiro.</p>
+              </div>
+            </li>
+          </ul>
         </div>
+
       </div>
     </section>
 
@@ -5827,22 +5659,20 @@
     </div>
 
     <!-- MODELS -->
-    <section class="sec" id="modelos" aria-labelledby="h-modelos" style="    padding-top: 10px;">
+    <section class="sec theme-light" id="modelos" aria-labelledby="h-modelos" style="    padding-top: 10px;">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="label rv">Modelos de entrega</span>
+            <span class="label rv">Soluções em Tv</span>
             <h2 id="h-modelos" class="big h-sec rv">
-              <span class="mask"><span class="w">Conheça as soluções sob medida para o seu negócio!</span></span>
+              <span class="mask"><span class="w">Soluções sob medida para o seu negócio!</span></span>
               <!-- <span class="mask" style="--d:90ms"><span class="w">para a TV nova</span></span> -->
             </h2>
           </div>
-          <p class="rv" style="--d:200ms">100% Adaptável: Nossa tecnologia funciona na infraestrutura que o seu hotel já
-            possui. Seja qual for a sua escolha, você monta uma grade de canais totalmente personalizada para o perfil
-            do seu público.</p>
+         
         </div>
 
-        <div class="models">
+        <!-- <div class="models">
           <article class="model rv">
             <div class="model-vis">
               <img src="assets/modelo1.png" width="1920" height="1277" alt="" loading="lazy">
@@ -5919,10 +5749,29 @@
             </div>
           </article>
         </div>
-        <p class="label more rv" style="width: 100%;display: flex;justify-content: center;">Também instalamos e mantemos
-          TV coletiva tradicional, de qualquer marca ou modelo.</p>
-
+        -->
         <div class="solucoes">
+
+
+          <article class="solucao rv" style="--d:0ms">
+            <img src="assets/cftv.webp" alt="" loading="lazy">
+            <div class="solucao-body">
+              <span class="label">CFTV</span>
+              <h3>Segurança inteligente</h3>
+              <p>Proteção e monitoramento para o seu hotel com tecnologia de ponta.</p>
+            </div>
+          </article>
+          <article class="solucao rv" style="--d:0ms">
+            <img src="assets/cftv.webp" alt="" loading="lazy">
+            <div class="solucao-body">
+              <span class="label">CFTV</span>
+              <h3>Segurança inteligente</h3>
+              <p>Proteção e monitoramento para o seu hotel com tecnologia de ponta.</p>
+            </div>
+          </article>
+
+
+
           <article class="solucao rv" style="--d:0ms">
             <img src="assets/cftv.webp" alt="" loading="lazy">
             <div class="solucao-body">
@@ -5932,356 +5781,20 @@
             </div>
           </article>
           <article class="solucao rv" style="--d:80ms">
-            <img src="assets/wifi.webp" alt="" loading="lazy">
-            <div class="solucao-body">
-              <span class="label">WIFI</span>
-              <h3>Conexão veloz</h3>
-              <p>Internet estável e de alta performance para hóspedes e equipe com cobertura em todas as áreas do hotel.
-              </p>
-            </div>
-          </article>
-          <article class="solucao rv" style="--d:0ms">
-            <img src="assets/tv.webp" alt="" loading="lazy">
-            <div class="solucao-body">
-              <span class="label">TV</span>
-              <h3>Entretenimento digital</h3>
-              <p>As melhores soluções para uma experiência completa. Conteúdos sob medida para o seu hotel.</p>
-            </div>
-          </article>
-          <article class="solucao rv" style="--d:80ms">
             <img src="assets/pabx.webp" alt="" loading="lazy">
             <div class="solucao-body">
-              <span class="label">PABX</span>
-              <h3>Comunicação unificada</h3>
+              <span class="label">IP</span>
+              <h3>Telefonia IP</h3>
               <p>Mais integração e eficiência na comunicação com recursos que conectam toda a sua operação.</p>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- CHANNELS -->
-    <section class="sec" id="canais" aria-labelledby="h-canais">
-      <div class="wrap">
-        <div class="sec-head center">
-          <div>
-            <span class="label rv">Grade de canais</span>
-            <h2 id="h-canais" class="big h-sec rv">
-              <span class="mask"><span class="w">Os canais que</span></span>
-              <span class="mask" style="--d:90ms"><span class="w">o hóspede procura</span></span>
-            </h2>
-          </div>
-          <p class="rv" style="--d:200ms">Abertos, filmes, séries, esportes, notícias, documentários, infantis,
-            religiosos e variedades. A grade é montada sob medida para cada hotel, de acordo com o perfil dos hóspedes.
-          </p>
+
         </div>
 
-      </div>
-      <div class="ch-carousel rv" data-carousel aria-label="Grade de canais: 81 canais">
-        <div class="ch-row" style="--dur:70s">
-          <ul class="ch-track">
-            <li class="ch"><img src="assets/canais/globosp.png" alt="Globo" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/band.png" alt="Band" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/tvbrasil.png" alt="TV Brasil" loading="lazy" width="500" height="500"
-                style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/tvsenado.png" alt="TV Senado" loading="lazy" width="500" height="500"
-                style="--s:1.1"></li>
-            <li class="ch"><img src="assets/canais/telecinepremium.png" alt="Telecine Premium" loading="lazy"
-                width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/telecinefun.png" alt="Telecine Fun" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/hbo.png" alt="HBO" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/hbofamily.png" alt="HBO Family" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/canalbrasil.png" alt="Canal Brasil" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/cinemax.png" alt="Cinemax" loading="lazy" width="500" height="500"
-                style="--s:1.4"></li>
-            <li class="ch"><img src="assets/canais/axn.png" alt="AXN" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/lifetime.png" alt="Lifetime" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/usa.png" alt="USA" loading="lazy" width="500" height="500"
-                style="--s:1.1"></li>
-            <li class="ch"><img src="assets/canais/sportv3.png" alt="SporTV 3" loading="lazy" width="500" height="500"
-                style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/espn2.png" alt="ESPN 2" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/espn5.png" alt="ESPN 5" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/globonews.png" alt="GloboNews" loading="lazy" width="500"
-                height="500" style="--s:1.4"></li>
-            <li class="ch"><img src="assets/canais/history.png" alt="History" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/discoveryworld.png" alt="Discovery World" loading="lazy" width="500"
-                height="500" style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/animalplanet.png" alt="Animal Planet" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/cartoonnetwork.png" alt="Cartoon Network" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/gloobinho.png" alt="Gloobinho" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/tvaparecida.png" alt="TV Aparecida" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/novotempo.png" alt="Novo Tempo" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/multishow.png" alt="Multishow" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/discoveryhh.png" alt="Home &amp; Health" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/modoviagem.png" alt="Modo Viagem" loading="lazy" width="500"
-                height="500" style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/agromais.png" alt="Agro+" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-          </ul>
-          <ul class="ch-track" aria-hidden="true">
-            <li class="ch"><img src="assets/canais/globosp.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/band.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/tvbrasil.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/tvsenado.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.1"></li>
-            <li class="ch"><img src="assets/canais/telecinepremium.png" alt="" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/telecinefun.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/hbo.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/hbofamily.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/canalbrasil.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/cinemax.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.4"></li>
-            <li class="ch"><img src="assets/canais/axn.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/lifetime.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/usa.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.1"></li>
-            <li class="ch"><img src="assets/canais/sportv3.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/espn2.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/espn5.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/globonews.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.4"></li>
-            <li class="ch"><img src="assets/canais/history.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/discoveryworld.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/animalplanet.png" alt="" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/cartoonnetwork.png" alt="" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/gloobinho.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/tvaparecida.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/novotempo.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/multishow.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/discoveryhh.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/modoviagem.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/agromais.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-          </ul>
-        </div>
-        <div class="ch-row rev" style="--dur:82s">
-          <ul class="ch-track">
-            <li class="ch"><img src="assets/canais/record.png" alt="RecordTV" loading="lazy" width="500" height="500"
-                style="--s:1.7"></li>
-            <li class="ch"><img src="assets/canais/cultura.png" alt="TV Cultura" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/tvgazeta.png" alt="TV Gazeta" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/tvjustica.png" alt="TV Justiça" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/telecineaction.png" alt="Telecine Action" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/telecinetouch.png" alt="Telecine Touch" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/hbo2.png" alt="HBO 2" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/hbosignature.png" alt="HBO Signature" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/tcm.png" alt="TCM" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/tnt.png" alt="TNT" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/ae.png" alt="A&amp;E" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/warnerchannel.png" alt="Warner TV" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/sportv.png" alt="SporTV" loading="lazy" width="500" height="500"
-                style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/bandsports.png" alt="BandSports" loading="lazy" width="500"
-                height="500" style="--s:1.3"></li>
-            <li class="ch"><img src="assets/canais/espn3.png" alt="ESPN 3" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/espn6.png" alt="ESPN 6" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/cnnbrasil.png" alt="CNN Brasil" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/history2.png" alt="History 2" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/discoveryturbo.png" alt="Discovery Turbo" loading="lazy" width="500"
-                height="500" style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/futura.png" alt="Futura" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/cartoonito.png" alt="Cartoonito" loading="lazy" width="500"
-                height="500" style="--s:1.6"></li>
-            <li class="ch"><img src="assets/canais/tvratimbum.png" alt="TV Rá-Tim-Bum" loading="lazy" width="500"
-                height="500" style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/cancaonova.png" alt="Canção Nova" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/boavontade.png" alt="Boa Vontade TV" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/gnt.png" alt="GNT" loading="lazy" width="500" height="500"
-                style="--s:1.1"></li>
-            <li class="ch"><img src="assets/canais/off.png" alt="OFF" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/canalrural.png" alt="Canal Rural" loading="lazy" width="500"
-                height="500"></li>
-          </ul>
-          <ul class="ch-track" aria-hidden="true">
-            <li class="ch"><img src="assets/canais/record.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.7"></li>
-            <li class="ch"><img src="assets/canais/cultura.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/tvgazeta.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/tvjustica.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/telecineaction.png" alt="" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/telecinetouch.png" alt="" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/hbo2.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/hbosignature.png" alt="" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/tcm.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/tnt.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/ae.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/warnerchannel.png" alt="" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/sportv.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/bandsports.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.3"></li>
-            <li class="ch"><img src="assets/canais/espn3.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/espn6.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/cnnbrasil.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/history2.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/discoveryturbo.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/futura.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/cartoonito.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.6"></li>
-            <li class="ch"><img src="assets/canais/tvratimbum.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/cancaonova.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/boavontade.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/gnt.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.1"></li>
-            <li class="ch"><img src="assets/canais/off.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/canalrural.png" alt="" loading="lazy" width="500" height="500"></li>
-          </ul>
-        </div>
-        <div class="ch-row" style="--dur:76s">
-          <ul class="ch-track">
-            <li class="ch"><img src="assets/canais/sbt.png" alt="SBT" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/redetv.png" alt="RedeTV!" loading="lazy" width="500" height="500"
-                style="--s:1.4"></li>
-            <li class="ch"><img src="assets/canais/tvcamara.png" alt="TV Câmara" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/telecinepipoca.png" alt="Telecine Pipoca" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/telecinecult.png" alt="Telecine Cult" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/hboplus.png" alt="HBO Plus" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/hboxtreme.png" alt="HBO Xtreme" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/space.png" alt="Space" loading="lazy" width="500" height="500"
-                style="--s:1.4"></li>
-            <li class="ch"><img src="assets/canais/amc.png" alt="AMC" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/tntseries.png" alt="TNT Séries" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/universaltv.png" alt="Universal TV" loading="lazy" width="500"
-                height="500" style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/sportv2.png" alt="SporTV 2" loading="lazy" width="500" height="500"
-                style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/espn.png" alt="ESPN" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/espn4.png" alt="ESPN 4" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/xsports.png" alt="XSports" loading="lazy" width="500" height="500"
-                style="--s:1.4"></li>
-            <li class="ch"><img src="assets/canais/bandnews.png" alt="BandNews" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/discoveryscience.png" alt="Discovery Science" loading="lazy"
-                width="500" height="500" style="--s:1.3"></li>
-            <li class="ch"><img src="assets/canais/id.png" alt="ID Discovery" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/discoverykids.png" alt="Discovery Kids" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/gloob.png" alt="Gloob" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/adultswim.png" alt="Adult Swim" loading="lazy" width="500"
-                height="500" style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/redevida.png" alt="Rede Vida" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/redegospel.png" alt="Rede Gospel" loading="lazy" width="500"
-                height="500"></li>
-            <li class="ch"><img src="assets/canais/tlc.png" alt="TLC" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/woohoo.png" alt="Woohoo" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/tntnovelas.png" alt="TNT Novelas" loading="lazy" width="500"
-                height="500"></li>
-          </ul>
-          <ul class="ch-track" aria-hidden="true">
-            <li class="ch"><img src="assets/canais/sbt.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/redetv.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.4"></li>
-            <li class="ch"><img src="assets/canais/tvcamara.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/telecinepipoca.png" alt="" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/telecinecult.png" alt="" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/hboplus.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/hboxtreme.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/space.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.4"></li>
-            <li class="ch"><img src="assets/canais/amc.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/tntseries.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/universaltv.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/sportv2.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/espn.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/espn4.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.2"></li>
-            <li class="ch"><img src="assets/canais/xsports.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.4"></li>
-            <li class="ch"><img src="assets/canais/bandnews.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/discoveryscience.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.3"></li>
-            <li class="ch"><img src="assets/canais/id.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/discoverykids.png" alt="" loading="lazy" width="500" height="500">
-            </li>
-            <li class="ch"><img src="assets/canais/gloob.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/adultswim.png" alt="" loading="lazy" width="500" height="500"
-                style="--s:1.5"></li>
-            <li class="ch"><img src="assets/canais/redevida.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/redegospel.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/tlc.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/woohoo.png" alt="" loading="lazy" width="500" height="500"></li>
-            <li class="ch"><img src="assets/canais/tntnovelas.png" alt="" loading="lazy" width="500" height="500"></li>
-          </ul>
-        </div>
-      </div>
-      <div class="wrap">
-        <div class="ch-foot">
-          <span class="label">Mais de 80 canais em HD</span>
-          <span class="ch-foot-r">
-            <span class="ch-note">*Grade sujeita a alterações pela operadora.</span>
-            <button class="ctrl" type="button" data-carousel-toggle aria-label="Pausar o carrossel"><svg
-                viewBox="0 0 14 14" fill="currentColor">
-                <rect x="3" y="2" width="2.6" height="10" rx=".6" />
-                <rect x="8.4" y="2" width="2.6" height="10" rx=".6" />
-              </svg></button>
-          </span>
-        </div>
+         <p class="label more rv" style="width: 100%;display: flex;justify-content: center;">Também instalamos e mantemos
+          TV coletiva tradicional.</p>
+
       </div>
     </section>
 
@@ -6367,15 +5880,6 @@
             </div>
 
             <div class="dr-block">
-              <span class="label">Plano de ação</span>
-              <h4 class="dr-h">O que precisa mudar, em ordem de prioridade</h4>
-              <p class="dr-p">Gerado a partir das dimensões classificadas como Crítico ou Atenção.</p>
-              <ol class="dr-actions" data-dr-actions></ol>
-              <p class="dr-none" data-dr-none hidden>Nenhuma dimensão crítica identificada: o foco agora é manutenção
-                preventiva e preparação para novas tecnologias.</p>
-            </div>
-
-            <div class="dr-block">
               <span class="label">Ganhos de eficiência ao modernizar</span>
               <h4 class="dr-h">O que operações semelhantes ganharam com o GPON Antena1</h4>
               <dl class="facts dr-gains">
@@ -6406,7 +5910,7 @@
                   rede única e de baixa latência.</li>
                 <li><b>Streaming em alta demanda</b>Netflix, Prime Video e Globoplay simultâneos exigem banda dedicada,
                   fora da rede administrativa.</li>
-                <li><b>Integração com o PMS</b>Mensagens automáticas e faturamento direto na conta do hóspede dependem
+                <li><b>Integração com o sistema de gestão</b>Mensagens automáticas e faturamento direto na conta do hóspede dependem
                   de sistemas integrados.</li>
               </ul>
             </div>
@@ -6442,7 +5946,7 @@
 
 
     <!-- PLATFORM -->
-    <section class="sec sec-bg2" id="plataforma" aria-labelledby="h-plat">
+    <section class="sec sec-bg2 theme-light" id="plataforma" aria-labelledby="h-plat">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -6529,7 +6033,7 @@
           </li>
           <li class="step rv" style="--d:90ms"><span class="node">2</span><span class="tag">Sob medida</span>
             <h3>Projeto</h3>
-            <p>Escolha entre IP → RF e IP → IP, grade de canais e integração com o PMS.</p>
+            <p>Escolha entre IP → RF e IP → IP.</p>
           </li>
           <li class="step rv" style="--d:180ms"><span class="node">3</span><span class="tag">Hotel aberto</span>
             <h3>Instalação</h3>
@@ -6545,7 +6049,7 @@
 
 
     <!-- FAQ -->
-    <section class="sec" id="faq" aria-labelledby="h-faq">
+    <section class="sec theme-light" id="faq" aria-labelledby="h-faq">
       <div class="wrap faq-grid">
         <div>
           <span class="label rv">Tire dúvidas</span>
@@ -6568,7 +6072,7 @@
               de aparelhos.</p>
           </details>
           <details>
-            <summary>É possível integrar a plataforma ao PMS (sistema de gestão) do hotel?<span class="pm"
+            <summary>É possível integrar a plataforma ao sistema de gestão do hotel?<span class="pm"
                 aria-hidden="true"></span></summary>
             <p>Sim. A solução se integra aos principais softwares hoteleiros do mercado para viabilizar mensagens
               nominais automáticas no check-in, faturamento de pedidos direto na conta do quarto e encerramento de
@@ -6578,7 +6082,7 @@
             <summary>A Antena1 atende hotéis que ainda usam TV coletiva tradicional?<span class="pm"
                 aria-hidden="true"></span></summary>
             <p>Sim. Além da nova plataforma de TV por Assinatura, continuamos instalando e realizando manutenção em
-              sistemas de TV coletiva de qualquer marca ou modelo já existente no hotel.</p>
+              sistemas de TV coletiva já existente no hotel.</p>
           </details>
         </div>
       </div>
@@ -6623,10 +6127,9 @@
           <h4>Navegação</h4>
           <ul>
             <li><a href="#modelos">Modelos</a></li>
-            <li><a href="#canais">Canais</a></li>
+            <li><a href="#diagnostico">Diagnóstico</a></li>
             <li><a href="#plataforma">Plataforma</a></li>
             <li><a href="#implantacao">Implantação</a></li>
-            <li><a href="#diagnostico">Diagnóstico</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
@@ -6643,16 +6146,7 @@
     </div>
   </footer>
 
-  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Ativar modo claro"
-    title="Ativar modo claro"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round">
-      <circle cx="12" cy="12" r="4.2" />
-      <path
-        d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
-    </svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linejoin="round">
-      <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
-    </svg></button>
+
 
   <aside class="dock" aria-label="Contato rápido" data-dock>
     <a class="fab" href="#diagnostico" rel="noopener">
@@ -6701,7 +6195,7 @@
             links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
           });
         }, { rootMargin: '-45% 0px -50% 0px' });
-        ['modelos', 'canais', 'plataforma', 'implantacao', 'diagnostico', 'faq', 'contato'].forEach(function (id) { var s = document.getElementById(id); if (s) navIO.observe(s); });
+        ['modelos', 'diagnostico', 'plataforma', 'implantacao', 'faq', 'contato'].forEach(function (id) { var s = document.getElementById(id); if (s) navIO.observe(s); });
       }
 
       /* channel carousel: pause button */
@@ -6738,11 +6232,11 @@
           {
             scored: true, cat: 'Volume de reclamações', prompt: 'Com que frequência hóspedes reclamam de internet, TV ou telefone na recepção?',
             options: [
-              { label: 'Toda semana', pts: 0, status: 'crit', diag: 'O problema já é percebido diariamente pela operação e pelo hóspede.', reco: 'Priorizar a modernização da camada com mais reclamações antes das demais.' },
-              { label: 'Todo mês', pts: 1, status: 'warn', diag: 'Reclamações recorrentes consomem tempo da equipe de recepção.', reco: 'Mapear o padrão das reclamações para direcionar o investimento certo.' },
-              { label: 'Raramente', pts: 2, status: 'good', diag: 'Baixo volume de atrito, mas ainda existente.', reco: 'Registrar as poucas reclamações para identificar pontos isolados de falha.' },
-              { label: 'Nunca', pts: 3, status: 'ref', diag: 'Nenhum sinal perceptível de insatisfação técnica.', reco: 'Manter o padrão com manutenção preventiva programada.' }
-            ]
+              { label: 'Toda dia', pts: 0, status: 'crit', diag: 'O problema já é percebido diariamente pela operação e pelo hóspede.', reco: 'Priorizar a modernização da camada com mais reclamações antes das demais.' },
+              { label: 'Toda semana', pts: 1, status: 'warn', diag: 'Reclamações recorrentes consomem tempo da equipe de recepção.', reco: 'Mapear o padrão das reclamações para direcionar o investimento certo.' },
+              { label: 'Todo mês', pts: 2, status: 'good', diag: 'Baixo volume de atrito, mas ainda existente.', reco: 'Registrar as poucas reclamações para identificar pontos isolados de falha.' },
+              { label: 'Raramente', pts: 3, status: 'ref', diag: 'Nenhum sinal perceptível de insatisfação técnica.', reco: 'Manter o padrão com manutenção preventiva programada.' }
+            ] 
           },
           {
             scored: true, cat: 'Distribuição de TV', prompt: 'Como o sinal de TV é distribuído hoje nos quartos?',
@@ -6769,15 +6263,6 @@
               { label: 'Entre 5 e 10 anos', pts: 1, status: 'warn', diag: 'Rede envelhecendo, próxima do limite de capacidade recomendado.', reco: 'Planejar a modernização antes que uma falha force uma troca emergencial.' },
               { label: 'Entre 2 e 5 anos', pts: 2, status: 'good', diag: 'Infraestrutura relativamente recente.', reco: 'Auditoria técnica para validar capacidade frente ao crescimento de uso.' },
               { label: 'Menos de 2 anos', pts: 3, status: 'ref', diag: 'Cabeamento dentro do padrão atual de mercado.', reco: 'Documentar a rede para facilitar manutenções futuras.' }
-            ]
-          },
-          {
-            scored: true, cat: 'Fornecedores / integração', prompt: 'Os sistemas de TV, Wi‑Fi, telefonia e o PMS são geridos por um único fornecedor?',
-            options: [
-              { label: 'Não: cada sistema tem um fornecedor e minha equipe media os conflitos', pts: 0, status: 'crit', diag: 'Tempo da equipe consumido em mediar responsabilidade entre fornecedores.', reco: 'Consolidar rede, TV e telefonia sob um único parceiro com SLA único.' },
-              { label: 'Parcialmente: alguns sistemas já são integrados', pts: 1, status: 'warn', diag: 'Consolidação parcial já traz algum ganho, mas ainda há atrito.', reco: 'Avaliar quais sistemas restantes fazem sentido migrar para o mesmo parceiro.' },
-              { label: 'A maior parte já está com um fornecedor único', pts: 2, status: 'good', diag: 'Baixo atrito operacional entre fornecedores.', reco: 'Formalizar SLA único para os sistemas remanescentes.' },
-              { label: 'Sim, temos um único parceiro responsável', pts: 3, status: 'ref', diag: 'Responsabilidade e suporte totalmente centralizados.', reco: 'Revisar periodicamente o contrato de SLA vigente.' }
             ]
           },
           {
@@ -6897,8 +6382,6 @@
           }).join('');
 
           var pri = dims.filter(function (d) { return d.status === 'crit'; }).concat(dims.filter(function (d) { return d.status === 'warn'; }));
-          $('[data-dr-actions]').innerHTML = pri.map(function (d) { return '<li><p><b>' + esc(d.cat) + ':</b> ' + esc(d.reco) + '</p></li>'; }).join('');
-          $('[data-dr-none]').hidden = pri.length > 0;
 
           var urg = [
             'Equipamentos de TV coaxial e PABX analógico têm peças cada vez mais escassas: o custo de manutenção emergencial sobe a cada ano.',
@@ -6935,37 +6418,6 @@
         new IntersectionObserver(function (es) { quizIn = es[0].isIntersecting; upd(); }, { rootMargin: '-20% 0px -20% 0px' }).observe(document.querySelector('[data-dq]'));
       }
       document.querySelector('[data-dock-x]').addEventListener('click', function () { closed = true; upd(); });
-    })();
-
-    /* light / dark mode toggle (default dark) */
-    (function () {
-      var btn = document.querySelector('[data-theme-toggle]'), root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
-      if (!btn) return;
-      /* mobile: the toggle lives in the header, next to the CTA */
-      var headIn = document.querySelector('.head-in'), headCta = headIn && headIn.querySelector('.pill'), mq = matchMedia('(max-width: 820px)');
-      function place() {
-        if (!headIn || !headCta) return;
-        if (mq.matches) { headIn.insertBefore(btn, headCta); btn.classList.add('in-head'); }
-        else { document.body.appendChild(btn); btn.classList.remove('in-head'); }
-      }
-      (mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place));
-      place();
-      function sync() {
-        var light = root.getAttribute('data-theme') === 'light';
-        btn.setAttribute('aria-pressed', light);
-        var t = light ? 'Ativar modo escuro' : 'Ativar modo claro';
-        btn.setAttribute('aria-label', t); btn.title = t;
-        if (meta) meta.setAttribute('content', light ? '#F5F7FB' : '#070B1E');
-      }
-      btn.addEventListener('click', function () {
-        var light = root.getAttribute('data-theme') !== 'light';
-        root.classList.add('theme-anim');
-        if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
-        try { localStorage.setItem('a1-theme', light ? 'light' : 'dark'); } catch (e) { }
-        sync();
-        setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
-      });
-      sync();
     })();
   </script>
 </body>
